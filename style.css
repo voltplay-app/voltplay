@@ -126,6 +126,7 @@ h2{font-size:clamp(30px,4.2vw,52px);line-height:1.2;font-weight:900}
 .bill small{display:block;color:var(--mut)}.bill b{font-size:40px;color:var(--go)}
 @keyframes pop{from{transform:scale(.9);opacity:0}}
 
+.dl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.sum{display:block;margin-top:16px;font-size:11px;color:#64748b;word-break:break-all;direction:ltr;text-align:center;font-family:ui-monospace,Consolas,monospace}
 /* platforms */
 .plat{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .pcard{padding:34px;border-radius:30px;background:linear-gradient(160deg,#111a2f,#0b1220);border:1px solid var(--line);text-align:center;transform-style:preserve-3d;position:relative;overflow:hidden}

@@ -1,5 +1,7 @@
 // VoltPlay website: GSAP + ScrollTrigger + Lenis (كلها محلية في assets/vendor).
-const CFG = {wa: '201274050921', apk: '', exe: ''}; // لو حطيت رابط تحميل مباشر هنا الزرار بيحمّل بدل ما يفتح واتساب
+const CFG = {wa: '201274050921', apk: 'https://github.com/mozaki20324-blip/voltplay/releases/latest/download/VoltPlay.apk', exe: 'https://github.com/mozaki20324-blip/voltplay/releases/latest/download/VoltPlay-Setup.exe',
+  sha: {apk: 'cd6c8a5025ff3cc233a222573e1696a8a9c0487e8efff492e15913e938ec719c', exe: '2635f3024eab406b611acfbd0a84c18887aa6cdd5d0b1e0e4e6ce54c2bea5aea'}}; // روابط Releases وبصمة SHA-256 للملفات
+if (top !== self) top.location = self.location; // حماية من التضمين في صفحات تانية (clickjacking)
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let LANG = localStorage.getItem('vp-lang') || 'ar';
@@ -28,11 +30,11 @@ const T = {
   s4t: 'See the whole shop in a report', s4p: 'Your income, expenses and daily and monthly net profit, and what each console earned.',
   c_open: 'Open', c_half: 'Half hour', c_h1: 'Hour', c_h2: '2 hours', t_play: 'Play time', t_cost: 'Time cost', t_cafe: 'Cafe', t_total: 'Total', t_pay: 'Confirm payment', r_in: 'Income', r_out: 'Expenses', r_net: 'Net',
   dm_eye: 'TRY IT YOURSELF', dm_h: 'This is the app, running right here', dm_p: 'Pick a duration, tap start, add orders and see the bill. Turn on "speed" to watch a card finish.', dm_fast: 'Speed x60',
-  g_eye: 'DOWNLOAD', g_h: 'On your phone and on your PC', g_p: 'The app works by subscription. Request your copy and it will be activated for your devices.',
-  g_a: 'Android', g_ap: 'An APK file that installs on any Android phone.', g_dl: 'Request the Android version', g_w: 'Windows', g_wp: 'A program that installs on your PC, with a layout made for big screens, and it works offline.', g_dlw: 'Request the Windows version',
+  g_eye: 'DOWNLOAD', g_h: 'On your phone and on your PC', g_p: 'Download the app and sign up with your email, then request your subscription on WhatsApp. The app stays locked until it is activated for you.',
+  g_a: 'Android', g_ap: 'An APK file that installs on any Android phone.', g_dl: 'Download for Android', g_act: 'Request activation', g_w: 'Windows', g_wp: 'A program that installs on your PC, with a layout made for big screens, and it works offline.', g_dlw: 'Download for Windows',
   hw_eye: 'GET STARTED', hw_h: '3 steps and you are working',
-  hw1t: 'Message me on WhatsApp', hw1p: 'Tell me you want to subscribe and how many consoles you have, and I will reply with the details.',
-  hw2t: 'Get the file and sign up', hw2p: 'I send you the file, you install it and create an account with your email.',
+  hw1t: 'Download and sign up', hw1p: 'Get the version for your device and create an account with your email.',
+  hw2t: 'Message me on WhatsApp', hw2p: 'Send me your email and how many consoles you have, and I will reply with the details.',
   hw3t: 'I activate your subscription', hw3p: 'I activate your account and device, and you start working right away, from phone or PC.',
   ig_eye: 'INSTALL GUIDE', ig_h: 'Installing is simple',
   ga1: 'Open the file you received (APK) from WhatsApp or your Downloads folder.', ga2: 'If you see "install from unknown sources", tap Settings and allow the app you opened the file from.', ga3: 'If Play Protect appears, tap "Install anyway".', ga4: 'Open VoltPlay, sign up with your email, and send me the email so I can activate it.',
@@ -59,7 +61,10 @@ function applyLang() {
   $('#lang').textContent = LANG == 'ar' ? 'EN' : 'AR';
   $('#marq').innerHTML = [0, 1].map(() => '<span>' + MQ[LANG].join('</span><span>') + '</span>').join('');
   $('#waNav').href = $('#waBig').href = wa(WAM[LANG]);
-  $$('[data-dl]').forEach(a => { const u = CFG[a.dataset.dl]; a.href = u || wa(WAM[LANG] + (a.dataset.dl == 'apk' ? ' (Android)' : ' (Windows)')); if (u) a.setAttribute('download', ''); else a.target = '_blank'; });
+  $$('[data-dl]').forEach(a => { a.href = CFG[a.dataset.dl]; a.rel = 'noopener noreferrer'; });
+  $$('[data-wa]').forEach(a => { a.href = wa(WAM[LANG] + (a.dataset.wa == 'apk' ? ' (Android)' : ' (Windows)')); a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+  $$('[data-sum]').forEach(e => e.textContent = 'SHA-256: ' + CFG.sha[e.dataset.sum]);
+  $$('a[href^="https://wa.me"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
   document.title = LANG == 'ar' ? 'VoltPlay | برنامج إدارة محلات البلايستيشن' : 'VoltPlay | PlayStation shop manager';
   renderDemo(); rot(true);
 }

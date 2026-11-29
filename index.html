@@ -6,6 +6,8 @@
 <title>VoltPlay | برنامج إدارة محلات البلايستيشن</title>
 <meta name="description" content="VoltPlay: تطبيق كاشير لمحلات البلايستيشن. عدّاد لكل جهاز، طلبات كافيه، تقارير يومية وشهرية، مصاريف، مزامنة بين التليفون والكمبيوتر، وبيشتغل أوفلاين.">
 <meta name="theme-color" content="#070B14">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta property="og:title" content="VoltPlay | أدِر محل البلايستيشن بذكاء">
 <meta property="og:description" content="عدّاد لكل جهاز، كافيه، تقارير، مصاريف، مزامنة تليفون وكمبيوتر، وأوفلاين.">
 <meta property="og:image" content="assets/logo.jpg">
@@ -134,10 +136,10 @@
 
 <!-- ============ PLATFORMS / DOWNLOAD ============ -->
 <section class="sec" id="get">
-  <div class="sec-head reveal"><span class="eyebrow" data-t="g_eye">التحميل</span><h2 data-t="g_h">على تليفونك وعلى الكمبيوتر</h2><p class="muted" data-t="g_p">التطبيق بيشتغل بالاشتراك. اطلب نسختك وهتتفعّل لك على أجهزتك.</p></div>
+  <div class="sec-head reveal"><span class="eyebrow" data-t="g_eye">التحميل</span><h2 data-t="g_h">على تليفونك وعلى الكمبيوتر</h2><p class="muted" data-t="g_p">حمّل التطبيق وسجّل بإيميلك، وبعدها اطلب تفعيل الاشتراك على واتساب. التطبيق بيفضل مقفول لحد ما يتفعّل لك.</p></div>
   <div class="plat">
-    <article class="pcard tilt reveal"><div class="pico">🤖</div><h3 data-t="g_a">أندرويد</h3><p data-t="g_ap">ملف APK بيتسطّب على أي تليفون أندرويد.</p><a class="btn magnetic" data-dl="apk" href="#" data-t="g_dl">اطلب نسخة أندرويد</a></article>
-    <article class="pcard tilt reveal"><div class="pico">🖥</div><h3 data-t="g_w">ويندوز</h3><p data-t="g_wp">برنامج بيتسطّب على الكمبيوتر، بواجهة مخصصة للشاشة الكبيرة، وبيشتغل أوفلاين.</p><a class="btn magnetic" data-dl="exe" href="#" data-t="g_dlw">اطلب نسخة ويندوز</a></article>
+    <article class="pcard tilt reveal"><div class="pico">🤖</div><h3 data-t="g_a">أندرويد</h3><p data-t="g_ap">ملف APK بيتسطّب على أي تليفون أندرويد.</p><div class="dl"><a class="btn magnetic" data-dl="apk" href="#" data-t="g_dl">حمّل نسخة أندرويد</a><a class="btn ghost small" data-wa="apk" href="#" data-t="g_act">اطلب التفعيل</a></div><code class="sum" data-sum="apk"></code></article>
+    <article class="pcard tilt reveal"><div class="pico">🖥</div><h3 data-t="g_w">ويندوز</h3><p data-t="g_wp">برنامج بيتسطّب على الكمبيوتر، بواجهة مخصصة للشاشة الكبيرة، وبيشتغل أوفلاين.</p><div class="dl"><a class="btn magnetic" data-dl="exe" href="#" data-t="g_dlw">حمّل نسخة ويندوز</a><a class="btn ghost small" data-wa="exe" href="#" data-t="g_act">اطلب التفعيل</a></div><code class="sum" data-sum="exe"></code></article>
   </div>
 </section>
 
@@ -145,8 +147,8 @@
 <section class="sec" id="how">
   <div class="sec-head reveal"><span class="eyebrow" data-t="hw_eye">إزاي تبدأ</span><h2 data-t="hw_h">3 خطوات وتشتغل</h2></div>
   <div class="timeline"><div class="line"><i id="tl"></i></div>
-    <div class="tstep reveal"><span class="num">1</span><div><h3 data-t="hw1t">كلّمني على واتساب</h3><p data-t="hw1p">قولّي عايز تشترك وعدد أجهزتك، وهرد عليك بالتفاصيل.</p></div></div>
-    <div class="tstep reveal"><span class="num">2</span><div><h3 data-t="hw2t">استلم الملف وسجّل حسابك</h3><p data-t="hw2p">هبعتلك الملف، تسطّبه وتعمل حساب بإيميلك.</p></div></div>
+    <div class="tstep reveal"><span class="num">1</span><div><h3 data-t="hw1t">حمّل التطبيق وسجّل</h3><p data-t="hw1p">نزّل النسخة المناسبة لجهازك، وسجّل حساب بإيميلك.</p></div></div>
+    <div class="tstep reveal"><span class="num">2</span><div><h3 data-t="hw2t">كلّمني على واتساب</h3><p data-t="hw2p">ابعتلي الإيميل وعدد أجهزتك، وهرد عليك بالتفاصيل.</p></div></div>
     <div class="tstep reveal"><span class="num">3</span><div><h3 data-t="hw3t">أفعّل لك الاشتراك</h3><p data-t="hw3p">بفعّل حسابك وجهازك، وتبدأ شغل على طول، من التليفون أو الكمبيوتر.</p></div></div>
   </div>
 </section>
@@ -168,7 +170,7 @@
       <li data-t="gw1">شغّل VoltPlay-Setup.exe، وهيتسطّب لوحده ويعمل أيقونة على سطح المكتب.</li>
       <li data-t="gw2">لو ظهرت رسالة «Windows protected your PC»، اضغط «مزيد من المعلومات» ثم «تشغيل على أي حال».</li>
       <li data-t="gw3">افتح البرنامج، سجّل بنفس الإيميل، وابعتلي الإيميل علشان أفعّل الاشتراك.</li>
-      <li data-t="gw4">اسم جهازك هيظهر لي في لوحتي، وأفعّله لك.</li>
+      <li data-t="gw4">اسم جهازك بيظهر لي في لوحتي، وأفعّله لك.</li>
     </ol>
   </div>
 </section>

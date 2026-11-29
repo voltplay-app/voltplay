@@ -29,7 +29,7 @@ const T = {
   s3t: 'Close and bill', s3p: 'Play time + cafe = the total, ready. Then it is saved in the report.',
   s4t: 'See the whole shop in a report', s4p: 'Your income, expenses and daily and monthly net profit, and what each console earned.',
   c_open: 'Open', c_half: 'Half hour', c_h1: 'Hour', c_h2: '2 hours', t_play: 'Play time', t_cost: 'Time cost', t_cafe: 'Cafe', t_total: 'Total', t_pay: 'Confirm payment', r_in: 'Income', r_out: 'Expenses', r_net: 'Net',
-  dm_eye: 'TRY IT YOURSELF', dm_h: 'This is the app, running right here', dm_p: 'Pick a duration, tap start, add orders and see the bill. Turn on "speed" to watch a card finish.', dm_fast: 'Speed x60',
+  dm_eye: 'TRY IT YOURSELF', dm_h: 'This is the app, running right here', dm_p: 'Pick a duration, tap start, add orders and see the bill. Turn on "speed" to watch a card finish.', dm_fast: 'Speed x60', dm_snd: 'Alert sound', dm_reset: 'Reset all',
   g_eye: 'DOWNLOAD', g_h: 'On your phone and on your PC', g_p: 'Download the app and sign up with your email, then request your subscription on WhatsApp. The app stays locked until it is activated for you.',
   g_a: 'Android', g_ap: 'An APK file that installs on any Android phone.', g_dl: 'Download for Android', g_act: 'Request activation', g_w: 'Windows', g_wp: 'A program that installs on your PC, with a layout made for big screens, and it works offline.', g_dlw: 'Download for Windows',
   hw_eye: 'GET STARTED', hw_h: '3 steps and you are working',
@@ -52,6 +52,7 @@ const AR = {};
 $$('[data-t]').forEach(e => AR[e.dataset.t] ||= e.textContent);
 const MQ = {ar: ['عدّاد لكل جهاز', 'كافيه', 'تقارير', 'مصاريف', 'أوفلاين', 'تليفون وكمبيوتر', 'تنبيهات', 'عربي وإنجليزي', 'مزامنة'], en: ['Timer per console', 'Cafe', 'Reports', 'Expenses', 'Offline', 'Phone & PC', 'Alerts', 'Arabic & English', 'Sync']};
 const ROT = {ar: ['بذكاء', 'بسهولة', 'بدقة', 'من أي مكان'], en: ['smartly', 'easily', 'accurately', 'from anywhere']};
+const ALT = {owner: {ar: 'صورة علي عطية صاحب التطبيق', en: 'Photo of Ali Atia, the app owner'}};
 const wa = m => `https://wa.me/${CFG.wa}?text=${encodeURIComponent(m)}`;
 const WAM = {ar: 'السلام عليكم، عايز أشترك في VoltPlay', en: 'Hello, I would like to subscribe to VoltPlay'};
 
@@ -65,6 +66,9 @@ function applyLang() {
   $$('[data-wa]').forEach(a => { a.href = wa(WAM[LANG] + (a.dataset.wa == 'apk' ? ' (Android)' : ' (Windows)')); a.target = '_blank'; a.rel = 'noopener noreferrer'; });
   $$('[data-sum]').forEach(e => e.textContent = 'SHA-256: ' + CFG.sha[e.dataset.sum]);
   $$('a[href^="https://wa.me"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+  $('#lang').setAttribute('aria-label', LANG == 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+  $$('img[data-alt]').forEach(i => i.alt = ALT[i.dataset.alt][LANG]);
+  $$('.dots i').forEach((d, k) => d.setAttribute('aria-label', (LANG == 'ar' ? 'الخطوة ' : 'Step ') + (k + 1)));
   document.title = LANG == 'ar' ? 'VoltPlay | برنامج إدارة محلات البلايستيشن' : 'VoltPlay | PlayStation shop manager';
   renderDemo(); rot(true);
 }
@@ -88,11 +92,15 @@ addEventListener('scroll', () => {
 
 /* ---------------- background canvas ---------------- */
 (() => {
-  const c = $('#bg'), x = c.getContext('2d'); let w, h, P = [], m = {x: -999, y: -999};
-  const rs = () => { w = c.width = innerWidth; h = c.height = innerHeight; P = Array.from({length: Math.min(70, w / 22 | 0)}, () => ({x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, r: Math.random() * 1.6 + .4})); };
-  rs(); addEventListener('resize', rs); addEventListener('pointermove', e => { m.x = e.clientX; m.y = e.clientY; $('#glow').style.left = e.clientX + 'px'; $('#glow').style.top = e.clientY + 'px'; });
-  if (reduce) return;
-  (function f() {
+  const c = $('#bg'), x = c.getContext('2d'); let w, h, P = [], m = {x: -999, y: -999}, run = false, link = 120;
+  const rs = () => {
+    w = c.width = innerWidth; h = c.height = innerHeight; const small = w < 700; link = small ? 85 : 120;
+    P = Array.from({length: small ? 24 : Math.min(70, w / 22 | 0)}, () => ({x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, r: Math.random() * 1.6 + .4}));
+  };
+  rs(); addEventListener('resize', rs);
+  addEventListener('pointermove', e => { m.x = e.clientX; m.y = e.clientY; $('#glow').style.left = e.clientX + 'px'; $('#glow').style.top = e.clientY + 'px'; });
+  function f() {
+    if (document.hidden) { run = false; return; } // التبويب مخفي: وقّف الرسم
     x.clearRect(0, 0, w, h);
     for (const p of P) {
       p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1;
@@ -101,10 +109,12 @@ addEventListener('scroll', () => {
     }
     for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
       const d = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y);
-      if (d < 120) { x.strokeStyle = `rgba(124,58,237,${(1 - d / 120) * .35})`; x.beginPath(); x.moveTo(P[i].x, P[i].y); x.lineTo(P[j].x, P[j].y); x.stroke(); }
+      if (d < link) { x.strokeStyle = `rgba(124,58,237,${(1 - d / link) * .35})`; x.beginPath(); x.moveTo(P[i].x, P[i].y); x.lineTo(P[j].x, P[j].y); x.stroke(); }
     }
     requestAnimationFrame(f);
-  })();
+  }
+  const go = () => { if (!run && !reduce && !document.hidden) { run = true; requestAnimationFrame(f); } };
+  document.addEventListener('visibilitychange', go); go();
 })();
 
 /* ---------------- reveal, counters, tilt, magnetic, spotlight ---------------- */
@@ -114,11 +124,12 @@ $$('.reveal').forEach((e, i) => {
 });
 $$('[data-count]').forEach(e => {
   if (e.dataset.pre) { e.textContent = e.dataset.pre; return; }
-  const o = {v: 0}; gsap.to(o, {v: +e.dataset.count, duration: 1.6, ease: 'power2.out', delay: .6, onUpdate: () => e.textContent = Math.round(o.v) + (e.dataset.suffix || '')});
+  const run = () => { const o = {v: 0}; gsap.to(o, {v: +e.dataset.count, duration: 1.6, ease: 'power2.out', onUpdate: () => e.textContent = Math.round(o.v) + (e.dataset.suffix || '')}); };
+  reduce ? e.textContent = e.dataset.count + (e.dataset.suffix || '') : ScrollTrigger.create({trigger: e, start: 'top 92%', once: true, onEnter: run});
 });
 if (!reduce && matchMedia('(pointer:fine)').matches) {
   $$('.tilt').forEach(el => {
-    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5; gsap.to(el, {rotateY: px * 14, rotateX: -py * 14, duration: .4, ease: 'power2.out', transformPerspective: 900}); });
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5; gsap.to(el, {rotateY: px * 8, rotateX: -py * 8, duration: .4, ease: 'power2.out', transformPerspective: 900}); });
     el.addEventListener('pointerleave', () => gsap.to(el, {rotateX: 0, rotateY: 0, duration: .7, ease: 'elastic.out(1,.5)'}));
   });
   $$('.magnetic').forEach(b => {
@@ -127,20 +138,24 @@ if (!reduce && matchMedia('(pointer:fine)').matches) {
   });
   const hv = $('.hero'); hv.addEventListener('pointermove', e => {
     const px = e.clientX / innerWidth - .5, py = e.clientY / innerHeight - .5;
-    gsap.to('#heroPhone', {rotateY: px * -16, rotateX: py * 10, duration: .6, transformPerspective: 1000});
-    $$('.float').forEach((f, i) => gsap.to(f, {x: px * (30 + i * 14), duration: .8}));
+    gsap.to('#heroPhone', {rotateY: px * -10, rotateX: py * 6, duration: .6, transformPerspective: 1000});
+    $$('.float').forEach((f, i) => gsap.to(f, {x: px * (18 + i * 8), duration: .8}));
   });
 }
 $$('.spot').forEach(t => t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); t.style.setProperty('--x', e.clientX - r.left + 'px'); t.style.setProperty('--y', e.clientY - r.top + 'px'); }));
 
 /* ---------------- hero word rotation ---------------- */
-let ri = 0;
+let ri = 0, rotBusy = false;
 function rot(now) {
   const e = $('#rot'); if (!e) return;
   if (now) { e.textContent = ROT[LANG][ri % 4]; return; }
-  gsap.to(e, {y: -18, opacity: 0, duration: .35, onComplete() { ri++; e.textContent = ROT[LANG][ri % 4]; gsap.fromTo(e, {y: 18, opacity: 0}, {y: 0, opacity: 1, duration: .45, ease: 'power3.out'}); }});
+  if (rotBusy || document.hidden) return; rotBusy = true;
+  gsap.to(e, {y: -10, opacity: 0, filter: 'blur(4px)', duration: .28, ease: 'power2.in', onComplete() {
+    ri++; e.textContent = ROT[LANG][ri % 4];
+    gsap.fromTo(e, {y: 10, opacity: 0, filter: 'blur(4px)'}, {y: 0, opacity: 1, filter: 'blur(0px)', duration: .4, ease: 'power3.out', onComplete: () => { rotBusy = false; }});
+  }});
 }
-if (!reduce) setInterval(() => rot(), 2600);
+if (!reduce) setInterval(() => rot(), 3200);
 
 /* ---------------- live numbers (hero phone + feature tile) ---------------- */
 const pad = n => String(n).padStart(2, '0'), hms = s => `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
@@ -157,18 +172,34 @@ const steps = $$('.step'), scrs = $$('.scr'), dots = $$('.dots i');
 let cur = -1;
 const setStep = i => { if (i == cur) return; cur = i; steps.forEach((s, k) => s.classList.toggle('on', k == i)); scrs.forEach((s, k) => s.classList.toggle('on', k == i)); dots.forEach((d, k) => d.classList.toggle('on', k == i)); };
 setStep(0);
+let storyST = null;
 ScrollTrigger.matchMedia({
   '(min-width:901px)': () => {
-    ScrollTrigger.create({trigger: '.story', start: 'top top', end: '+=280%', pin: '.story-in', scrub: true, onUpdate: s => setStep(Math.min(3, Math.floor(s.progress * 4)))});
+    storyST = ScrollTrigger.create({trigger: '.story', start: 'top top', end: '+=280%', pin: '.story-in', scrub: true, onUpdate: s => setStep(Math.min(3, Math.floor(s.progress * 4)))});
+    return () => { storyST = null; };
   },
   '(max-width:900px)': () => { steps.forEach((s, i) => ScrollTrigger.create({trigger: s, start: 'top 60%', end: 'bottom 40%', onToggle: self => self.isActive && setStep(i)})); }
 });
+// الانتقال لخطوة: على الشاشة الكبيرة بنتحرك جوه مدى التثبيت (فالحالة والـ ScrollTrigger يفضلوا متناسقين)، وعلى الموبايل بنروح للعنصر
+function goStep(i) {
+  const to = storyST ? storyST.start + (i + .5) / 4 * (storyST.end - storyST.start) : steps[i];
+  if (lenis) lenis.scrollTo(to, storyST ? {duration: 1.1} : {offset: -90}); else if (storyST) scrollTo({top: to, behavior: 'smooth'}); else steps[i].scrollIntoView({behavior: 'smooth', block: 'center'});
+  setStep(i);
+}
+const press = (el, fn) => { el.addEventListener('click', fn); el.addEventListener('keydown', e => { if (e.key == 'Enter' || e.key == ' ') { e.preventDefault(); fn(); } }); };
+steps.forEach((s, i) => press(s, () => goStep(i)));
+dots.forEach((d, i) => press(d, () => goStep(i)));
 
 /* ---------------- timeline line ---------------- */
 gsap.to('#tl', {height: '100%', ease: 'none', scrollTrigger: {trigger: '.timeline', start: 'top 70%', end: 'bottom 60%', scrub: true}});
 
 /* ---------------- tabs ---------------- */
-$$('.tabs button').forEach(b => b.onclick = () => { $$('.tabs button').forEach(x => x.classList.toggle('on', x == b)); $('#guide-a').classList.toggle('hide', b.dataset.tab != 'a'); $('#guide-w').classList.toggle('hide', b.dataset.tab != 'w'); });
+const tabBtns = $$('.tabs button');
+function pickTab(b) {
+  tabBtns.forEach(x => { const on = x == b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; });
+  $('#guide-a').classList.toggle('hide', b.dataset.tab != 'a'); $('#guide-w').classList.toggle('hide', b.dataset.tab != 'w');
+}
+tabBtns.forEach((b, i) => { b.onclick = () => pickTab(b); b.onkeydown = e => { if (/^Arrow(Left|Right)$/.test(e.key)) { const n = tabBtns[(i + 1) % tabBtns.length]; pickTab(n); n.focus(); } }; });
 
 /* ---------------- live demo (نسخة مصغّرة من التطبيق) ---------------- */
 const DD = {
@@ -185,7 +216,7 @@ function renderDemo() {
     const st = DS[i], s = st.s;
     const head = `<div class="top"><div class="tl">🎮</div><div><b>${L.dev[i]}</b><small>${d.t} · ${L.single}${s && s.fixed ? ' · ' + s.fixed + ' min' : ''}</small></div></div>`;
     if (st.bill != null) return `<div class="dc" data-i="${i}">${head}<div class="bill"><small>${L.total}</small><b data-bill>0</b></div><div class="row"><button class="b g" data-a="again">${L.again}</button></div></div>`;
-    if (!s) return `<div class="dc" data-i="${i}">${head}<div class="free">${L.free}</div><div class="chips">${[[0, L.open], [30, L.half], [60, L.h1], [90, L.h15]].map(([m, l]) => `<button class="chip ${st.m == m ? 'on' : ''}" data-a="dur" data-m="${m}">${l}</button>`).join('')}</div><div class="row"><button class="b g" data-a="start">${L.start}</button></div></div>`;
+    if (!s) return `<div class="dc" data-i="${i}">${head}<div class="free">${L.free}</div><div class="chips">${[[0, L.open], [30, L.half], [60, L.h1], [90, L.h15]].map(([m, l]) => `<button class="chip ${st.m == m ? 'on' : ''}" aria-pressed="${st.m == m}" data-a="dur" data-m="${m}">${l}</button>`).join('')}</div><div class="row"><button class="b g" data-a="start">${L.start}</button></div></div>`;
     const oc = s.orders.reduce((a, o) => a + o[1], 0), grp = {};
     s.orders.forEach(o => { const x = grp[o[0]] ||= {n: 0, p: 0}; x.n++; x.p += o[1]; });
     return `<div class="dc busy" data-i="${i}">${head}<div class="big" data-big>0:00:00</div>${s.fixed ? `<div class="rem" data-rem></div>` : ''}<div class="cost" data-cost></div>
@@ -203,9 +234,20 @@ function tick(force) {
     const tc = cost(ms, DEV[i].r), oc = s.orders.reduce((a, o) => a + o[1], 0);
     $('[data-cost]', el).innerHTML = `${L.time} ${tc}${L.cur} + ${L.orders} ${oc}${L.cur} = <b>${tc + oc} ${L.cur}</b>`;
     const rm = $('[data-rem]', el);
-    if (s.fixed) { const left = s.fixed * 60000 - ms; if (rm) rm.textContent = left > 0 ? `${L.rem} ${Math.ceil(left / 60000)} min` : L.up; el.classList.toggle('alarm', left <= 0); }
+    if (s.fixed) { const left = s.fixed * 60000 - ms; if (rm) rm.textContent = left > 0 ? `${L.rem} ${Math.ceil(left / 60000)} min` : L.up; el.classList.toggle('alarm', left <= 0); if (left <= 0 && !s.rung) { s.rung = true; alertUp(i); } }
   });
 }
+// تنبيه انتهاء الوقت في الديمو: إشعار مرئي + صفارة خفيفة اختيارية (Web Audio) بتتكتم من مفتاح «صوت التنبيه»
+let actx, toastT;
+function alertUp(i) {
+  const L = DD[LANG], tt = $('#toast'); tt.textContent = L.dev[i] + ' · ' + L.up; tt.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => tt.classList.remove('show'), 3200);
+  if (!$('#snd').checked) return;
+  try {
+    actx ||= new AudioContext(); if (actx.state == 'suspended') actx.resume();
+    [0, .22, .44].forEach(d => { const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + d; o.frequency.value = 880; o.connect(g); g.connect(actx.destination); g.gain.setValueAtTime(.12, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + .18); o.start(t0); o.stop(t0 + .2); });
+  } catch (e) {}
+}
+$('#reset').onclick = () => { DS.forEach(st => { st.m = 0; st.s = null; st.bill = null; }); $('#toast').classList.remove('show'); renderDemo(); };
 let lastT = performance.now();
 setInterval(() => {
   const now = performance.now(), dt = now - lastT; lastT = now;

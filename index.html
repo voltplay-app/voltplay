@@ -20,7 +20,7 @@
 <div class="progress" id="progress"></div>
 
 <header class="nav" id="nav">
-  <a class="logo" href="#top"><img src="assets/logo.jpg" alt=""><b>VoltPlay</b></a>
+  <a class="logo" href="#top" aria-label="VoltPlay"><img src="assets/logo.jpg" alt=""><b>VoltPlay</b></a>
   <nav class="links">
     <a href="#features" data-t="n_features">المميزات</a>
     <a href="#story" data-t="n_how">كيف يشتغل</a>
@@ -29,7 +29,7 @@
     <a href="#faq" data-t="n_faq">أسئلة</a>
   </nav>
   <div class="nav-end">
-    <button class="lang" id="lang" aria-label="language">EN</button>
+    <button class="lang" id="lang" aria-label="Switch to English" lang="en">EN</button>
     <a class="btn small magnetic" id="waNav" href="#" data-t="n_cta">اطلب الاشتراك</a>
   </div>
 </header>
@@ -91,10 +91,10 @@
 <section class="story" id="story">
   <div class="story-in">
     <div class="steps">
-      <div class="step on" data-i="0"><span class="num">01</span><h3 data-t="s1t">ابدأ الجهاز في ثانية</h3><p data-t="s1p">اختار المدة: مفتوح، نص ساعة، ساعة، أو اكتب مدتك. اضغط ابدأ والعدّاد يشتغل.</p></div>
-      <div class="step" data-i="1"><span class="num">02</span><h3 data-t="s2t">ضيف الطلبات وشوفها</h3><p data-t="s2p">أي طلب بيظهر على كارت الجهاز مع سعره، وتقدر تشيله لو غلطت.</p></div>
-      <div class="step" data-i="2"><span class="num">03</span><h3 data-t="s3t">قفل وحاسب</h3><p data-t="s3p">وقت اللعب + الكافيه = الإجمالي جاهز. وبعدها بتتسجّل في التقرير.</p></div>
-      <div class="step" data-i="3"><span class="num">04</span><h3 data-t="s4t">شوف المحل كله من تقرير</h3><p data-t="s4p">دخلك ومصاريفك وصافي ربحك اليومي والشهري، وكل جهاز كسب كام.</p></div>
+      <div class="step on" data-i="0" role="button" tabindex="0"><span class="num">01</span><h3 data-t="s1t">ابدأ الجهاز في ثانية</h3><p data-t="s1p">اختار المدة: مفتوح، نص ساعة، ساعة، أو اكتب مدتك. اضغط ابدأ والعدّاد يشتغل.</p></div>
+      <div class="step" data-i="1" role="button" tabindex="0"><span class="num">02</span><h3 data-t="s2t">ضيف الطلبات وشوفها</h3><p data-t="s2p">أي طلب بيظهر على كارت الجهاز مع سعره، وتقدر تشيله لو غلطت.</p></div>
+      <div class="step" data-i="2" role="button" tabindex="0"><span class="num">03</span><h3 data-t="s3t">قفل وحاسب</h3><p data-t="s3p">وقت اللعب + الكافيه = الإجمالي جاهز. وبعدها بتتسجّل في التقرير.</p></div>
+      <div class="step" data-i="3" role="button" tabindex="0"><span class="num">04</span><h3 data-t="s4t">شوف المحل كله من تقرير</h3><p data-t="s4p">دخلك ومصاريفك وصافي ربحك اليومي والشهري، وكل جهاز كسب كام.</p></div>
     </div>
     <div class="story-phone">
       <div class="phone big-phone" id="storyPhone"><div class="notch"></div>
@@ -122,7 +122,7 @@
           </div>
         </div>
       </div>
-      <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="dots"><i class="on" role="button" tabindex="0"></i><i role="button" tabindex="0"></i><i role="button" tabindex="0"></i><i role="button" tabindex="0"></i></div>
     </div>
   </div>
 </section>
@@ -130,7 +130,8 @@
 <!-- ============ DEMO ============ -->
 <section class="sec" id="demo">
   <div class="sec-head reveal"><span class="eyebrow" data-t="dm_eye">جرّب بنفسك</span><h2 data-t="dm_h">ده التطبيق شغّال قدامك</h2><p class="muted" data-t="dm_p">اختار مدة، اضغط ابدأ، ضيف طلبات، وشوف الحساب. فعّل «تسريع» عشان تشوف الكارت وهو بيخلص.</p></div>
-  <div class="demo-bar reveal"><label class="switch"><input type="checkbox" id="fast"><span></span><em data-t="dm_fast">تسريع ×60</em></label></div>
+  <div class="demo-bar reveal"><label class="switch"><input type="checkbox" id="fast"><span></span><em data-t="dm_fast">تسريع ×60</em></label><label class="switch"><input type="checkbox" id="snd"><span></span><em data-t="dm_snd">صوت التنبيه</em></label><button class="btn ghost small" id="reset" data-t="dm_reset">إعادة ضبط الكل</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
   <div class="demo-grid" id="demo-grid"></div>
 </section>
 
@@ -156,8 +157,8 @@
 <!-- ============ INSTALL GUIDE ============ -->
 <section class="sec" id="guide">
   <div class="sec-head reveal"><span class="eyebrow" data-t="ig_eye">دليل التثبيت</span><h2 data-t="ig_h">التثبيت بسيط</h2></div>
-  <div class="tabs reveal"><button class="on" data-tab="a" data-t="g_a">أندرويد</button><button data-tab="w" data-t="g_w">ويندوز</button></div>
-  <div class="guide reveal" id="guide-a">
+  <div class="tabs reveal" role="tablist"><button class="on" role="tab" id="tab-a" aria-selected="true" aria-controls="guide-a" data-tab="a" data-t="g_a">أندرويد</button><button role="tab" id="tab-w" aria-selected="false" aria-controls="guide-w" tabindex="-1" data-tab="w" data-t="g_w">ويندوز</button></div>
+  <div class="guide reveal" id="guide-a" role="tabpanel" aria-labelledby="tab-a">
     <ol>
       <li data-t="ga1">افتح الملف اللي وصلك (APK) من الواتساب أو من مجلد التنزيلات.</li>
       <li data-t="ga2">لو ظهرت رسالة «التثبيت من مصادر غير معروفة»، اضغط «الإعدادات» وفعّل السماح للتطبيق اللي فتحت منه الملف.</li>
@@ -165,7 +166,7 @@
       <li data-t="ga4">افتح VoltPlay، سجّل بإيميلك، وابعتلي الإيميل علشان أفعّل الاشتراك.</li>
     </ol>
   </div>
-  <div class="guide hide" id="guide-w">
+  <div class="guide hide" id="guide-w" role="tabpanel" aria-labelledby="tab-w">
     <ol>
       <li data-t="gw1">شغّل VoltPlay-Setup.exe، وهيتسطّب لوحده ويعمل أيقونة على سطح المكتب.</li>
       <li data-t="gw2">لو ظهرت رسالة «Windows protected your PC»، اضغط «مزيد من المعلومات» ثم «تشغيل على أي حال».</li>
@@ -190,7 +191,7 @@
 
 <!-- ============ OWNER / CTA ============ -->
 <section class="cta-final">
-  <div class="owner reveal"><img src="assets/owner.jpg" alt=""><div><small data-t="o_s">صنع بواسطة</small><h3 data-t="o_n">علي عطية</h3></div></div>
+  <div class="owner reveal"><img src="assets/owner.jpg" alt="" data-alt="owner"><div><small data-t="o_s">صنع بواسطة</small><h3 data-t="o_n">علي عطية</h3></div></div>
   <h2 class="reveal" data-t="o_h">جاهز تشغّل محلك صح؟</h2>
   <a class="btn big magnetic reveal" id="waBig" href="#" data-t="o_c">كلّمني على واتساب</a>
 </section>

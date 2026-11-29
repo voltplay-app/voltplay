@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VoltPlay | برنامج إدارة محلات البلايستيشن</title>
+<meta name="description" content="VoltPlay: تطبيق كاشير لمحلات البلايستيشن. عدّاد لكل جهاز، طلبات كافيه، تقارير يومية وشهرية، مصاريف، مزامنة بين التليفون والكمبيوتر، وبيشتغل أوفلاين.">
+<meta name="theme-color" content="#070B14">
+<meta property="og:title" content="VoltPlay | أدِر محل البلايستيشن بذكاء">
+<meta property="og:description" content="عدّاد لكل جهاز، كافيه، تقارير، مصاريف، مزامنة تليفون وكمبيوتر، وأوفلاين.">
+<meta property="og:image" content="assets/logo.jpg">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow" id="glow"></div>
+<canvas id="bg"></canvas>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><img src="assets/logo.jpg" alt=""><b>VoltPlay</b></a>
+  <nav class="links">
+    <a href="#features" data-t="n_features">المميزات</a>
+    <a href="#story" data-t="n_how">كيف يشتغل</a>
+    <a href="#demo" data-t="n_demo">جرّبه</a>
+    <a href="#get" data-t="n_get">التحميل</a>
+    <a href="#faq" data-t="n_faq">أسئلة</a>
+  </nav>
+  <div class="nav-end">
+    <button class="lang" id="lang" aria-label="language">EN</button>
+    <a class="btn small magnetic" id="waNav" href="#" data-t="n_cta">اطلب الاشتراك</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-text">
+    <span class="pill reveal" data-t="h_pill">للتليفون والكمبيوتر · عربي وإنجليزي</span>
+    <h1 class="reveal"><span data-t="h_1">أدِر محل البلايستيشن</span><br><span class="grad" id="rot">بذكاء</span></h1>
+    <p class="lead reveal" data-t="h_p">عدّاد لكل جهاز، طلبات كافيه، حسابات يومية وشهرية، ومصاريف. كل ده في تطبيق واحد بيشتغل حتى من غير نت.</p>
+    <div class="cta reveal">
+      <a class="btn big magnetic" href="#get" data-t="h_c1">حمّل التطبيق</a>
+      <a class="btn big ghost magnetic" href="#demo" data-t="h_c2">جرّبه دلوقتي</a>
+    </div>
+    <div class="stats reveal">
+      <div><b data-count="100" data-suffix="%">0</b><small data-t="s_1">يشتغل أوفلاين</small></div>
+      <div><b data-count="2">0</b><small data-t="s_2">منصتين: أندرويد وويندوز</small></div>
+      <div><b data-count="1" data-pre="∞">0</b><small data-t="s_3">أجهزة بلا حد</small></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="phone tilt" id="heroPhone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="app-head"><img src="assets/logo.jpg" alt=""><b>VoltPlay</b></div>
+        <div class="mcard busy"><div class="mtop"><i>🎮</i><div><b data-t="d_dev1">جهاز 1</b><small>PS5 · <span data-t="d_single">فردي</span></small></div></div><div class="mbig" id="heroT">0:41:07</div><div class="mcost"><span data-t="d_time">الوقت</span> <span id="heroC">28</span>ج + <span data-t="d_orders">طلبات</span> 30ج</div><div class="mords"><span>شاي ×2</span><span>بيبسي</span></div></div>
+        <div class="mcard"><div class="mtop"><i>🎮</i><div><b data-t="d_dev2">جهاز 2</b><small>PS4 · <span data-t="d_single">فردي</span></small></div></div><div class="mfree" data-t="d_free">متاح</div><div class="mbtn" data-t="d_start">ابدأ</div></div>
+        <div class="mcard alarm"><div class="mtop"><i>🎮</i><div><b data-t="d_dev3">جهاز 3</b><small>PS5 · <span data-t="d_double">زوجي</span></small></div></div><div class="mbig">1:00:00</div><div class="mcost red" data-t="d_up">انتهى الوقت</div></div>
+      </div>
+    </div>
+    <div class="float f1 tilt-deep"><b>+250ج</b><small data-t="fl_1">دخل النهارده</small></div>
+    <div class="float f2 tilt-deep"><b>⏰</b><small data-t="fl_2">جهاز 3 خلص</small></div>
+    <div class="float f3 tilt-deep"><b>☁</b><small data-t="fl_3">متزامن</small></div>
+  </div>
+  <a class="scroll-hint" href="#features" aria-label="scroll"><span></span></a>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="marq"></div></div>
+
+<!-- ============ FEATURES ============ -->
+<section class="sec" id="features">
+  <div class="sec-head reveal"><span class="eyebrow" data-t="f_eye">المميزات</span><h2 data-t="f_h">كل اللي محتاجه المحل في مكان واحد</h2></div>
+  <div class="bento">
+    <article class="tile spot reveal wide"><i class="ico">⏱</i><h3 data-t="f1t">عدّاد لكل جهاز</h3><p data-t="f1p">ابدأ الجهاز بمدة محددة أو مفتوح، فردي أو زوجي، وسيب العدّاد يحسب. الحساب بالدقيقة بالظبط.</p><div class="mini-timer" id="miniT">00:00:00</div></article>
+    <article class="tile spot reveal"><i class="ico">🥤</i><h3 data-t="f2t">كافيه وطلبات</h3><p data-t="f2p">أضف الطلبات على الجهاز وشوفها قدامك، وبتتحسب مع الوقت تلقائي.</p></article>
+    <article class="tile spot reveal"><i class="ico">📊</i><h3 data-t="f3t">تقارير يومية وشهرية</h3><p data-t="f3p">الدخل والمصاريف والصافي، يوم بيوم، وكل جهاز كسب كام.</p></article>
+    <article class="tile spot reveal"><i class="ico">💸</i><h3 data-t="f4t">مصاريف ودخل إضافي</h3><p data-t="f4p">سجّل الإيجار والكهرباء والرواتب، وأي دخل خارج الأجهزة.</p></article>
+    <article class="tile spot reveal wide"><i class="ico">🔔</i><h3 data-t="f5t">تنبيه لما الوقت يخلص</h3><p data-t="f5p">إشعار شكله حلو مع صوت واهتزاز، تختار النغمة، وتقفل الصوت أو الاهتزاز لو عايز. الكارت بيبقى أخضر وهو شغّال وأحمر لما يخلص.</p></article>
+    <article class="tile spot reveal"><i class="ico">☁</i><h3 data-t="f6t">مزامنة تليفون وكمبيوتر</h3><p data-t="f6p">نفس الحساب على كل أجهزتك، والبيانات بتتحدّث لوحدها.</p></article>
+    <article class="tile spot reveal"><i class="ico">📴</i><h3 data-t="f7t">أوفلاين بالكامل</h3><p data-t="f7p">النت وقع؟ شغلك مكمّل، وبتتزامن لما يرجع.</p></article>
+    <article class="tile spot reveal"><i class="ico">🌍</i><h3 data-t="f8t">عربي وإنجليزي</h3><p data-t="f8p">بدّل اللغة بضغطة، والاتجاه بيتظبط لوحده.</p></article>
+    <article class="tile spot reveal"><i class="ico">🔐</i><h3 data-t="f9t">حماية وخصوصية</h3><p data-t="f9p">بياناتك على حسابك إنت بس، والتطبيق مرتبط باشتراكك وجهازك.</p></article>
+    <article class="tile spot reveal"><i class="ico">🧩</i><h3 data-t="f10t">أشكال عرض مختلفة</h3><p data-t="f10p">كروت أو مربعات أو قائمة، حسب عدد الأجهزة اللي عندك.</p></article>
+  </div>
+</section>
+
+<!-- ============ STORY (pinned phone) ============ -->
+<section class="story" id="story">
+  <div class="story-in">
+    <div class="steps">
+      <div class="step on" data-i="0"><span class="num">01</span><h3 data-t="s1t">ابدأ الجهاز في ثانية</h3><p data-t="s1p">اختار المدة: مفتوح، نص ساعة، ساعة، أو اكتب مدتك. اضغط ابدأ والعدّاد يشتغل.</p></div>
+      <div class="step" data-i="1"><span class="num">02</span><h3 data-t="s2t">ضيف الطلبات وشوفها</h3><p data-t="s2p">أي طلب بيظهر على كارت الجهاز مع سعره، وتقدر تشيله لو غلطت.</p></div>
+      <div class="step" data-i="2"><span class="num">03</span><h3 data-t="s3t">قفل وحاسب</h3><p data-t="s3p">وقت اللعب + الكافيه = الإجمالي جاهز. وبعدها بتتسجّل في التقرير.</p></div>
+      <div class="step" data-i="3"><span class="num">04</span><h3 data-t="s4t">شوف المحل كله من تقرير</h3><p data-t="s4p">دخلك ومصاريفك وصافي ربحك اليومي والشهري، وكل جهاز كسب كام.</p></div>
+    </div>
+    <div class="story-phone">
+      <div class="phone big-phone" id="storyPhone"><div class="notch"></div>
+        <div class="screen">
+          <div class="scr on" data-s="0">
+            <div class="app-head"><img src="assets/logo.jpg" alt=""><b>VoltPlay</b></div>
+            <div class="mcard"><div class="mtop"><i>🎮</i><div><b data-t="d_dev1">جهاز 1</b><small>PS5</small></div></div><div class="mfree" data-t="d_free">متاح</div>
+              <div class="mchips"><span class="on" data-t="c_open">مفتوح</span><span data-t="c_half">نصف ساعة</span><span data-t="c_h1">ساعة</span><span>1.5</span><span data-t="c_h2">2 ساعة</span></div><div class="mbtn" data-t="d_start">ابدأ</div></div>
+          </div>
+          <div class="scr" data-s="1">
+            <div class="app-head"><img src="assets/logo.jpg" alt=""><b>VoltPlay</b></div>
+            <div class="mcard busy"><div class="mtop"><i>⏱</i><div><b data-t="d_dev1">جهاز 1</b><small>PS5 · <span data-t="d_single">فردي</span></small></div></div><div class="mbig">0:22:40</div><div class="mcost"><span data-t="d_time">الوقت</span> 15ج + <span data-t="d_orders">طلبات</span> 45ج</div>
+              <div class="mords"><span>شاي ×2 <small>20ج</small></span><span>بيبسي <small>10ج</small></span><span>إندومي <small>15ج</small></span></div></div>
+          </div>
+          <div class="scr" data-s="2">
+            <div class="sheet-m"><div class="grab"></div><b data-t="d_dev1">جهاز 1</b>
+              <div class="ln"><span data-t="t_play">وقت اللعب</span><b>1:15</b></div><div class="ln"><span data-t="t_cost">حساب الوقت</span><b>50ج</b></div><div class="ln"><span data-t="t_cafe">الكافيه</span><b>45ج</b></div>
+              <div class="total"><small data-t="t_total">الإجمالي</small><b>95</b></div><div class="mbtn" data-t="t_pay">تأكيد الدفع</div></div>
+          </div>
+          <div class="scr" data-s="3">
+            <div class="app-head"><img src="assets/logo.jpg" alt=""><b>VoltPlay</b></div>
+            <div class="rtiles"><div><small data-t="r_in">الدخل</small><b>1240</b></div><div><small data-t="r_out">المصاريف</small><b>310</b></div><div class="pos"><small data-t="r_net">الصافي</small><b>930</b></div></div>
+            <div class="bars"><i style="--h:38%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:56%"></i><i style="--h:92%"></i><i style="--h:70%"></i></div>
+            <div class="rrow"><span>PS5 · جهاز 1</span><b>620ج</b></div><div class="rrow"><span>PS4 · جهاز 2</span><b>380ج</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEMO ============ -->
+<section class="sec" id="demo">
+  <div class="sec-head reveal"><span class="eyebrow" data-t="dm_eye">جرّب بنفسك</span><h2 data-t="dm_h">ده التطبيق شغّال قدامك</h2><p class="muted" data-t="dm_p">اختار مدة، اضغط ابدأ، ضيف طلبات، وشوف الحساب. فعّل «تسريع» عشان تشوف الكارت وهو بيخلص.</p></div>
+  <div class="demo-bar reveal"><label class="switch"><input type="checkbox" id="fast"><span></span><em data-t="dm_fast">تسريع ×60</em></label></div>
+  <div class="demo-grid" id="demo-grid"></div>
+</section>
+
+<!-- ============ PLATFORMS / DOWNLOAD ============ -->
+<section class="sec" id="get">
+  <div class="sec-head reveal"><span class="eyebrow" data-t="g_eye">التحميل</span><h2 data-t="g_h">على تليفونك وعلى الكمبيوتر</h2><p class="muted" data-t="g_p">التطبيق بيشتغل بالاشتراك. اطلب نسختك وهتتفعّل لك على أجهزتك.</p></div>
+  <div class="plat">
+    <article class="pcard tilt reveal"><div class="pico">🤖</div><h3 data-t="g_a">أندرويد</h3><p data-t="g_ap">ملف APK بيتسطّب على أي تليفون أندرويد.</p><a class="btn magnetic" data-dl="apk" href="#" data-t="g_dl">اطلب نسخة أندرويد</a></article>
+    <article class="pcard tilt reveal"><div class="pico">🖥</div><h3 data-t="g_w">ويندوز</h3><p data-t="g_wp">برنامج بيتسطّب على الكمبيوتر، بواجهة مخصصة للشاشة الكبيرة، وبيشتغل أوفلاين.</p><a class="btn magnetic" data-dl="exe" href="#" data-t="g_dlw">اطلب نسخة ويندوز</a></article>
+  </div>
+</section>
+
+<!-- ============ HOW TO GET ============ -->
+<section class="sec" id="how">
+  <div class="sec-head reveal"><span class="eyebrow" data-t="hw_eye">إزاي تبدأ</span><h2 data-t="hw_h">3 خطوات وتشتغل</h2></div>
+  <div class="timeline"><div class="line"><i id="tl"></i></div>
+    <div class="tstep reveal"><span class="num">1</span><div><h3 data-t="hw1t">كلّمني على واتساب</h3><p data-t="hw1p">قولّي عايز تشترك وعدد أجهزتك، وهرد عليك بالتفاصيل.</p></div></div>
+    <div class="tstep reveal"><span class="num">2</span><div><h3 data-t="hw2t">استلم الملف وسجّل حسابك</h3><p data-t="hw2p">هبعتلك الملف، تسطّبه وتعمل حساب بإيميلك.</p></div></div>
+    <div class="tstep reveal"><span class="num">3</span><div><h3 data-t="hw3t">أفعّل لك الاشتراك</h3><p data-t="hw3p">بفعّل حسابك وجهازك، وتبدأ شغل على طول، من التليفون أو الكمبيوتر.</p></div></div>
+  </div>
+</section>
+
+<!-- ============ INSTALL GUIDE ============ -->
+<section class="sec" id="guide">
+  <div class="sec-head reveal"><span class="eyebrow" data-t="ig_eye">دليل التثبيت</span><h2 data-t="ig_h">التثبيت بسيط</h2></div>
+  <div class="tabs reveal"><button class="on" data-tab="a" data-t="g_a">أندرويد</button><button data-tab="w" data-t="g_w">ويندوز</button></div>
+  <div class="guide reveal" id="guide-a">
+    <ol>
+      <li data-t="ga1">افتح الملف اللي وصلك (APK) من الواتساب أو من مجلد التنزيلات.</li>
+      <li data-t="ga2">لو ظهرت رسالة «التثبيت من مصادر غير معروفة»، اضغط «الإعدادات» وفعّل السماح للتطبيق اللي فتحت منه الملف.</li>
+      <li data-t="ga3">لو ظهرت رسالة Play Protect، اضغط «تثبيت على أي حال».</li>
+      <li data-t="ga4">افتح VoltPlay، سجّل بإيميلك، وابعتلي الإيميل علشان أفعّل الاشتراك.</li>
+    </ol>
+  </div>
+  <div class="guide hide" id="guide-w">
+    <ol>
+      <li data-t="gw1">شغّل VoltPlay-Setup.exe، وهيتسطّب لوحده ويعمل أيقونة على سطح المكتب.</li>
+      <li data-t="gw2">لو ظهرت رسالة «Windows protected your PC»، اضغط «مزيد من المعلومات» ثم «تشغيل على أي حال».</li>
+      <li data-t="gw3">افتح البرنامج، سجّل بنفس الإيميل، وابعتلي الإيميل علشان أفعّل الاشتراك.</li>
+      <li data-t="gw4">اسم جهازك هيظهر لي في لوحتي، وأفعّله لك.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec" id="faq">
+  <div class="sec-head reveal"><span class="eyebrow" data-t="q_eye">أسئلة</span><h2 data-t="q_h">أسئلة شائعة</h2></div>
+  <div class="faq">
+    <details class="reveal"><summary data-t="q1">هل بيشتغل من غير إنترنت؟</summary><p data-t="a1">أيوه. الشغل كله بيتحفظ على جهازك، وبيتزامن لما النت يرجع.</p></details>
+    <details class="reveal"><summary data-t="q2">أقدر أستخدمه على أكتر من جهاز؟</summary><p data-t="a2">أيوه، تليفون وكمبيوتر بنفس الحساب، والبيانات واحدة. كل جهاز بيتفعّل لك.</p></details>
+    <details class="reveal"><summary data-t="q3">كام جهاز بلايستيشن أقدر أضيف؟</summary><p data-t="a3">من غير حد. ولو عندك أجهزة كتير اختار عرض المربعات أو القائمة.</p></details>
+    <details class="reveal"><summary data-t="q4">بياناتي في أمان؟</summary><p data-t="a4">بياناتك مرتبطة بحسابك إنت بس، ومحدش غيرك يقدر يقراها.</p></details>
+    <details class="reveal"><summary data-t="q5">لو الاشتراك خلص؟</summary><p data-t="a5">التطبيق بيتقفل لحد ما تجدد. بياناتك بتفضل محفوظة.</p></details>
+    <details class="reveal"><summary data-t="q6">الإشعار والصوت بيشتغلوا والتطبيق مقفول؟</summary><p data-t="a6">على أندرويد أيوه. وعلى الكمبيوتر بيشتغل والبرنامج مصغّر.</p></details>
+  </div>
+</section>
+
+<!-- ============ OWNER / CTA ============ -->
+<section class="cta-final">
+  <div class="owner reveal"><img src="assets/owner.jpg" alt=""><div><small data-t="o_s">صنع بواسطة</small><h3 data-t="o_n">علي عطية</h3></div></div>
+  <h2 class="reveal" data-t="o_h">جاهز تشغّل محلك صح؟</h2>
+  <a class="btn big magnetic reveal" id="waBig" href="#" data-t="o_c">كلّمني على واتساب</a>
+</section>
+</main>
+
+<footer><span>© VoltPlay</span><span data-t="ft">كل الحقوق محفوظة</span></footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

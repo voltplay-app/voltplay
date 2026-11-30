@@ -181,3 +181,37 @@ footer{display:flex;justify-content:center;gap:18px;padding:26px;color:var(--mut
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 .hero>*,.story-in>*,.bento>*,.plat>*{min-width:0}
 html,body{max-width:100%}
+
+/* ===== هوية موحّدة مع التطبيق: أيقونات خطية بدل الإيموجي ===== */
+.ico svg,.mtop i svg,.pico svg,.fi svg{width:26px;height:26px;display:block}
+.mtop i svg{width:19px;height:19px;color:#60a5fa}.busy .mtop i svg{color:#34d399}.alarm .mtop i svg{color:#f87171}
+.ico{color:#60a5fa;border:1px solid #2563eb44}
+.bento .tile:nth-child(5n+2) .ico{color:#fbbf24;background:linear-gradient(135deg,#f59e0b2e,#f59e0b14);border-color:#f59e0b44}
+.bento .tile:nth-child(5n+3) .ico{color:#34d399;background:linear-gradient(135deg,#10b9812e,#10b98114);border-color:#10b98144}
+.bento .tile:nth-child(5n+4) .ico{color:#f87171;background:linear-gradient(135deg,#ef44442e,#ef444414);border-color:#ef444444}
+.bento .tile:nth-child(5n+5) .ico{color:#c084fc;background:linear-gradient(135deg,#a855f72e,#a855f714);border-color:#a855f744}
+.pico{display:grid;place-items:center;width:84px;height:84px;margin:0 auto 12px;border-radius:24px;color:#60a5fa;background:linear-gradient(135deg,#2563eb33,#a855f733);border:1px solid #2563eb44}.pico svg{width:42px;height:42px}
+.float b.fi{display:grid;place-items:center}.float b.fi svg{width:24px;height:24px}
+/* ===== جرّب التطبيق الحقيقي ===== */
+.try-wrap{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;max-width:1100px;margin:0 auto}
+.try-stage{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
+.try-tabs{display:flex;background:#0b1220;border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.try-tabs button{background:none;color:var(--mut);padding:8px 22px;border-radius:11px;font-weight:700}
+.try-tabs button.on{background:linear-gradient(135deg,var(--cr),var(--bl));color:#fff}
+.try-frame{position:relative;border-radius:38px;padding:12px;background:#0b1220;border:1px solid #2563eb55;box-shadow:0 30px 80px -20px #2563eb66,0 0 0 6px #ffffff08;transition:width .35s,height .35s,border-radius .35s}
+.try-frame.phone-mode{width:min(390px,calc(100vw - 40px));height:min(790px,calc(100vh - 140px));min-height:620px}
+.try-frame.desk-mode{width:min(940px,calc(100vw - 460px));height:600px;border-radius:18px;padding:8px}
+.try-frame iframe{width:100%;height:100%;border:0;border-radius:28px;background:var(--ob);display:block}
+.try-frame.desk-mode iframe{border-radius:10px}
+.try-frame .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:90px;height:22px;background:#0b1220;border-radius:0 0 14px 14px;z-index:2;pointer-events:none}
+.try-frame.desk-mode .notch{display:none}
+.try-side{min-width:260px}.try-side h3{font-size:22px;margin-bottom:12px}
+.try-steps{list-style:none;counter-reset:s;display:grid;gap:10px;margin-bottom:20px}
+.try-steps li{counter-increment:s;position:relative;padding:12px 14px;padding-inline-start:52px;border-radius:14px;background:var(--glass);border:1px solid var(--line);color:#cbd5e1}
+.try-steps li::before{content:counter(s);position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:linear-gradient(135deg,var(--cr),var(--bl));color:#fff}
+.try-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+@media (max-width:1100px){.try-frame.desk-mode{width:min(940px,calc(100vw - 40px))}.try-wrap{grid-template-columns:1fr;justify-items:center}.try-side{width:100%;max-width:560px}}
+@media (max-width:700px){.try-tabs button[data-dev=desk]{display:none}.try-frame.phone-mode{min-height:560px;border-radius:30px}}
+.try-frame .notch{display:none}
+.try-stage{width:100%}.try-frame{max-width:100%}
+@media (max-width:1100px){.try-wrap{justify-items:stretch}.try-side{margin-inline:auto}}

@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VoltPlay</title>
+<meta name="theme-color" content="#070B14">
+<style>
+:root{--ob:#070B14;--ar:#0F172A;--cr:#EF4444;--bl:#2563EB;--pu:#A855F7;--go:#F59E0B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(900px 400px at 100% -10%,#ef44441f,transparent),radial-gradient(900px 400px at 0 -10%,#2563eb26,transparent),var(--ob);color:#F8FAFC;margin:0;min-height:100vh}
+.brand{display:flex;align-items:center;gap:12px;padding:12px 14px 4px}
+.brand img{width:56px;height:56px;border-radius:14px;box-shadow:0 0 18px #ef444455,0 0 18px #2563eb55}
+.brand b{font-size:26px;letter-spacing:4px;background:linear-gradient(90deg,var(--cr),var(--pu),var(--bl));-webkit-background-clip:text;color:transparent}
+.brand small{display:block;color:#94a3b8;letter-spacing:2px;font-size:11px}
+header{display:flex;gap:6px;padding:8px 12px;position:sticky;top:0;z-index:5;background:#070B14e6;backdrop-filter:blur(8px)}
+header button{flex:1;background:var(--ar);color:#94a3b8;border:1px solid #1e293b}
+header button.on{background:linear-gradient(135deg,var(--cr),var(--bl));color:#fff;border-color:transparent}
+button{background:#1e293b;color:#fff;border:0;border-radius:12px;padding:11px 14px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+button:active{transform:scale(.96)}
+button.g{background:linear-gradient(135deg,#2563EB,#7c3aed)}button.r{background:linear-gradient(135deg,#EF4444,#b91c1c)}button.y{background:#92400e}
+input,select{background:#0b1220;color:#fff;border:1px solid #334155;border-radius:10px;padding:10px;font-size:15px;font-family:inherit}
+main{padding:10px 12px 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:linear-gradient(160deg,#111a2f,var(--ar));border-radius:18px;padding:14px;border:1px solid #2563eb66;box-shadow:0 0 22px -8px #2563eb}
+.card.busy{border-color:#ef4444aa;box-shadow:0 0 22px -6px #ef4444}
+.card.alarm{animation:bl 1s infinite}
+@keyframes bl{50%{background:#4a1519}}
+.big{font-size:40px;font-weight:800;margin:6px 0;font-variant-numeric:tabular-nums}
+.card:not(.busy) .big{color:#60a5fa}.card.busy .big{color:var(--go)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.row button{flex:1}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 4px;border-bottom:1px solid #1e293b;text-align:start;font-size:14px}
+th{color:#94a3b8}
+h3{color:var(--go)}
+.hide{display:none}
+
+.brand{padding:14px 16px 0}.brand img{width:44px;height:44px}.brand b{font-size:26px;letter-spacing:1px}
+h1{margin:10px 16px 0;font-size:30px}#sub{margin:2px 16px 8px;color:#94a3b8}
+main{padding:6px 14px 110px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0b1220;border-top:1px solid #1e293b;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:9}
+nav button{flex:1;background:none;color:#94a3b8;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px}
+nav button i{font-style:normal;font-size:22px;padding:4px 22px;border-radius:50px}
+nav button.on{color:var(--go)}nav button.on i{background:#ffffff1f}
+.card{border-radius:24px;padding:16px}
+.card .top{display:flex;align-items:center;gap:12px}
+.tile{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:#2563eb33}
+.card.busy .tile{background:#ef444433}
+.card{background:#2563eb14}.card.busy{background:#ef44441a}
+
+.free{font-size:22px;font-weight:700;color:#60a5fa;margin:10px 0 4px}
+.card .big{font-size:36px}.cost{color:#cbd5e1;font-size:14px}
+.two select,.two input{flex:1;min-width:0}
+.row select{flex:1;min-width:0}.row button{flex:0 0 auto}.row button.g,.row button.r,.row button.y{flex:1}
+.card .row:last-child button{padding:12px}
+.seg{display:flex;background:#0b1220;border-radius:14px;padding:4px;margin:6px 0}
+.seg button{flex:1;background:none;color:#94a3b8}.seg button.on{background:linear-gradient(135deg,var(--cr),var(--bl));color:#fff}
+.dn{justify-content:center}.dn input,.dn select{flex:1;min-width:0;text-align:center}.dn button{flex:0 0 48px}
+.ctr{text-align:center;margin:6px 0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.tiles div{background:#ffffff0d;border-radius:16px;padding:12px 6px;text-align:center;border:1px solid #1e293b}
+.tiles small{display:block;color:#94a3b8}.tiles b{font-size:24px}
+.pos{color:#34d399}.neg{color:#f87171}
+.stats{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.stats span{background:#ffffff0d;border-radius:50px;padding:6px 12px;font-size:13px}
+h4{margin:16px 0 4px;color:#94a3b8}
+button.x{background:#ef444422;color:#f87171;padding:6px 10px;border-radius:10px}
+details{background:#ffffff0a;border:1px solid #1e293b;border-radius:18px;margin:10px 0;overflow:hidden}
+summary{padding:14px;font-weight:700;font-size:16px;cursor:pointer;list-style:none;display:flex;gap:10px;align-items:center}
+summary::-webkit-details-marker{display:none}summary i{font-style:normal;font-size:22px}
+details .body{padding:0 14px 12px}
+
+nav button i svg{width:26px;height:26px;display:block}
+.tile svg{width:28px;height:28px;color:#60a5fa}.card.busy .tile svg{color:var(--go)}
+#modal{position:fixed;inset:0;background:#000a;backdrop-filter:blur(4px);z-index:20;display:none;align-items:flex-end}
+#modal.show{display:flex}
+.sheet{width:100%;background:#0f172a;border-radius:28px 28px 0 0;padding:10px 18px 24px;border-top:1px solid #ef444466;box-shadow:0 -10px 40px #ef444433;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.grab{width:44px;height:5px;border-radius:9px;background:#334155;margin:4px auto 12px}
+.mh{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.line{display:flex;justify-content:space-between;padding:10px 2px;border-bottom:1px solid #1e293b}
+.line.sm{font-size:13px;color:#94a3b8;padding:4px 2px 4px 12px;border:0}
+.total{text-align:center;margin:14px 0;background:linear-gradient(135deg,#ef444422,#2563eb22);border-radius:20px;padding:12px}
+.total small{display:block;color:#94a3b8}.total b{font-size:48px;color:var(--go)}.total span{margin-right:6px;color:#94a3b8}
+
+summary span{flex:1}summary em{font-style:normal;font-size:22px;color:#64748b;transition:transform .2s}
+details[open]>summary em{transform:rotate(-90deg)}
+.ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;padding:0!important;font-size:0!important}
+.ic svg{width:24px;height:24px}
+.ic-r{background:#f59e0b26;color:#fbbf24}.ic-d{background:#2563eb2e;color:#60a5fa}
+.ic-m{background:#ef44442e;color:#f87171}.ic-a{background:#38bdf82e;color:#38bdf8}
+.ic-n{background:#f59e0b26;color:#fbbf24}
+.ic-o{background:#22c55e26;color:#4ade80}
+summary .st{font-size:12px;color:#94a3b8;font-weight:500;white-space:nowrap}
+.ph{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid #F59E0B;display:block}
+.owner{text-align:center;padding:6px 0 4px}
+.owner .ph{width:110px;height:110px;margin:4px auto 10px;border-width:3px;box-shadow:0 0 22px #f59e0b55}
+.owner b{display:block;font-size:20px}.owner span{display:block;color:#94a3b8;margin:2px 0 12px}
+a.btn{display:block;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;text-decoration:none;border-radius:14px;padding:13px;font-weight:700}
+a.btn small{display:block;font-weight:400;opacity:.85;direction:ltr}
+.ic-g{background:#a855f72e;color:#c084fc}
+.ic-b{background:#10b9812e;color:#34d399}
+details[open]{border-color:#2563eb66}
+details .body .row{background:#ffffff08;border-radius:12px;padding:8px 10px}
+details .body .row input,details .body .row select{background:#070B14}
+.askic{width:68px;height:68px;border-radius:22px;margin:6px auto 10px;display:grid;place-items:center;background:#2563eb2e;color:#60a5fa}
+.askic.d{background:#ef44442e;color:#f87171}.askic svg{width:34px;height:34px}
+.muted{color:#94a3b8;line-height:1.7;margin:4px 8px 16px}
+
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.chip{padding:9px 4px;border-radius:12px;background:#0b1220;border:1px solid #334155;color:#cbd5e1;font-size:13px;text-align:center;white-space:nowrap}
+.chip.on{background:linear-gradient(135deg,var(--cr),var(--bl));border-color:transparent;color:#fff}
+#gate{position:fixed;inset:0;z-index:99;background:#070B14;display:none;align-items:center;justify-content:center;padding:20px}
+.gbox{width:100%;max-width:380px;text-align:center}.gbox>img{width:84px;border-radius:22px}.gbox .row{margin:8px 0}.gbox input{width:100%}
+#gate[style*="flex"]~*{display:none}
+#settings .col{display:contents}
+button.mini,.row button.mini{padding:4px 9px;font-size:13px;border-radius:9px;flex:0 0 auto}
+.row input.mini{padding:4px 6px;font-size:13px;width:46px;flex:0 0 auto}
+.views{max-width:320px;margin:0 0 10px}.views button{padding:7px;font-size:13px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.dt{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 6px;border-radius:18px;background:#2563eb14;border:1px solid #2563eb66;color:#fff}
+.dt svg,.lrow svg{width:26px;height:26px;color:#60a5fa}.dt b{font-size:14px}.dt small,.lrow small{color:#94a3b8}
+.tm{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--go)}.tm.free2{color:#60a5fa;font-weight:700;font-size:14px}
+.dt.busy,.lrow.busy{background:#ef44441a;border-color:#ef4444aa}.dt.busy svg,.lrow.busy svg{color:var(--go)}
+.dt.alarm,.lrow.alarm{animation:bl 1s infinite}
+/* شغّال وفاضل وقت = أخضر، والوقت خلص = أحمر بيرمش */
+.card.busy,.dt.busy,.lrow.busy{background:#10b9811a;border-color:#10b981aa}.card.busy{box-shadow:0 0 22px -6px #10b981}
+.card.busy .tile{background:#10b98133}.card.busy .tile svg,.dt.busy svg,.lrow.busy svg{color:#34d399}
+.card.busy.alarm,.dt.busy.alarm,.lrow.busy.alarm{background:#ef44441a;border-color:#ef4444aa}.card.busy.alarm{box-shadow:0 0 22px -6px #ef4444}
+.card.busy.alarm .tile{background:#ef444433}.card.busy.alarm .tile svg,.dt.busy.alarm svg,.lrow.busy.alarm svg{color:#f87171}
+.lrow{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:#2563eb14;border:1px solid #2563eb44;margin:8px 0;cursor:pointer}
+#devov{position:fixed;inset:0;background:#000b;backdrop-filter:blur(4px);z-index:15;display:none;overflow:auto;padding:14px}#devov.show{display:block}
+.ovc{max-width:420px;margin:30px auto}.ovc>.x{display:block;margin:0 0 8px auto;padding:8px 14px}
+.urow{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:#ffffff08;margin:6px 0;cursor:pointer}.urow b{flex:1;font-size:14px;overflow:hidden;text-overflow:ellipsis}.urow small{white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#ef4444;box-shadow:0 0 8px #ef4444}.upanel{padding:2px 10px 8px;margin-top:-4px}
+#toast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-30px);opacity:0;pointer-events:none;z-index:99;background:#0f172af2;border:1px solid #2563eb88;box-shadow:0 8px 30px #000a,0 0 18px #2563eb44;color:#fff;padding:12px 18px;border-radius:16px;font-weight:600;max-width:90vw;text-align:center;transition:.25s ease-out;backdrop-filter:blur(8px)}
+#toast.show{transform:translate(-50%,0);opacity:1}
+.ords{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.ord{display:inline-flex;align-items:center;gap:6px;background:#ffffff10;border:1px solid #ffffff14;border-radius:50px;padding:3px 4px 3px 10px;font-size:13px}.ord small{color:#94a3b8}
+.ord button{background:#ef444422;color:#f87171;padding:0;width:20px;height:20px;border-radius:50%;font-size:11px;line-height:1}
+.ic-p{background:#f59e0b2e;color:#fbbf24}
+@media (min-width:800px){
+  body{padding-inline-start:230px}
+  nav{top:0;bottom:0;left:auto;right:auto;inset-inline-start:0;width:230px;flex-direction:column;justify-content:flex-start;gap:6px;border-top:0;border-inline-end:1px solid #1e293b;padding:90px 14px 14px}
+  nav button{flex:0 0 auto;flex-direction:row;gap:12px;justify-content:flex-start;font-size:16px;padding:10px 12px;border-radius:14px}
+  nav button i{padding:6px 10px;border-radius:12px}nav button:hover{background:#ffffff0d}
+  .brand{position:fixed;top:0;inset-inline-start:0;width:230px;z-index:10;padding:18px 18px 0}
+  main{max-width:1500px;padding:6px 28px 40px}h1,#sub{margin-inline:28px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+  .tiles b{font-size:30px}#report,#settings{max-width:1100px}
+  #settings:not(.hide){display:flex;gap:16px;align-items:flex-start}#settings .col{display:block;flex:1;min-width:0}
+  #modal{align-items:center;justify-content:center}.sheet{max-width:460px;border-radius:28px;border:1px solid #ef444466}
+  button{transition:filter .15s}button:hover{filter:brightness(1.15)}
+}
+.rem{color:#fbbf24;font-weight:700;margin:2px 0 4px}
+.card.busy.warn,.dt.busy.warn,.lrow.busy.warn{background:#f59e0b1f;border-color:#f59e0bcc}.card.busy.warn{box-shadow:0 0 22px -6px #f59e0b}
+.card.busy.warn .tile{background:#f59e0b33}.card.busy.warn .tile svg,.dt.busy.warn svg,.lrow.busy.warn svg,.card.busy.warn .big{color:#fbbf24}
+.card.busy.paused,.dt.busy.paused,.lrow.busy.paused{background:#64748b22;border:1px dashed #94a3b8;box-shadow:none}
+.card.busy.paused .big,.card.busy.paused .tile svg,.dt.busy.paused svg,.lrow.busy.paused svg,.dt.paused .tm,.lrow.paused .tm{color:#94a3b8}
+.pbadge{display:inline-block;background:#94a3b833;color:#e2e8f0;border-radius:20px;padding:3px 12px;font-size:13px;font-weight:700;margin:2px 0}
+.qa{display:flex;gap:6px;margin:6px 0}.qa button{flex:1;padding:7px 4px;font-size:13px;border-radius:10px;background:#0b1220;border:1px solid #334155;color:#cbd5e1}
+.ob{font-size:12px;background:#f59e0b26;color:#fbbf24;border-radius:10px;padding:1px 7px}.tm small{font-size:11px;color:#94a3b8;font-weight:500}
+.lrow+.card{margin:-4px 0 10px}
+.shift{background:#2563eb14;border:1px solid #2563eb44;border-radius:16px;padding:6px 14px;margin:10px 0}.shift h4{margin:6px 0}
+.line.tot{font-weight:800;font-size:17px;border:0;color:#34d399}.cmp{text-align:center;color:#94a3b8;margin:4px 0}
+tr.best td{background:#f59e0b14}
+#upd{position:fixed;left:12px;right:12px;bottom:84px;z-index:50;display:none;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;background:#111a2fee;backdrop-filter:blur(14px);border:1px solid #2563eb88;box-shadow:0 10px 40px -8px #2563eb;max-width:520px;margin:auto}
+#upd.show{display:flex;animation:up .4s}#upd .ui{font-size:26px}#upd .ut{flex:1;display:flex;flex-direction:column;gap:2px}#upd small{color:#94a3b8;font-size:12px;line-height:1.5}
+#upd button{padding:8px 14px;border-radius:12px;font-size:14px}#upd .x{background:#1e293b;color:#cbd5e1}
+.card,.dt,.lrow{transition:transform .2s,box-shadow .3s,background .3s}.card:hover{transform:translateY(-2px)}
+.lg{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #1e293b}.lg>div{flex:1}.lg small{color:#94a3b8}.lg button{padding:7px 14px;font-size:13px}
+svg.ps{width:1.1em;height:1.1em;vertical-align:-.18em;margin-inline-end:3px}.tm svg.ps{width:14px;height:14px;margin:0 0 0 4px;vertical-align:-2px}
+.lg{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:8px 0;border-radius:14px;background:#ffffff08;border:1px solid #1e293b;border-inline-start:3px solid #60a5fa}
+.lg.exp{border-inline-start-color:#f87171}.lg.inc{border-inline-start-color:#34d399}
+.lt{font-size:11px;padding:2px 8px;border-radius:20px;background:#2563eb2e;color:#93c5fd}.lg.exp .lt{background:#ef44442e;color:#fca5a5}.lg.inc .lt{background:#10b9812e;color:#6ee7b7}
+.lm{flex:1;display:flex;flex-direction:column;gap:2px}.lm small{color:#94a3b8;font-size:12px}.la{font-size:16px}
+.lg button{width:38px;height:38px;padding:0;display:grid;place-items:center;border-radius:12px;background:#2563eb33;color:#93c5fd;border:1px solid #2563eb66}.lg button svg{width:19px;height:19px}
+.ver{display:block;text-align:center;color:#64748b;font-size:12px;margin-top:10px}
+
+/* هوية موحّدة: لون العدّاد يتبع حالة الكارت، وأيقونات خطية بدل الإيموجي */
+.si{width:1.05em;height:1.05em;vertical-align:-.15em;flex:none}
+.stats span{display:inline-flex;align-items:center;gap:5px}.stats .si{color:#60a5fa}
+tr.best .si{color:#fbbf24}.ob .si{width:12px;height:12px;vertical-align:-2px}#upd .ui{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#ef44442e,#2563eb40);color:#fbbf24;font-size:0}#upd .ui .si{width:22px;height:22px}
+.card.busy .big{color:#34d399}.card.busy.warn .big{color:#fbbf24}.card.busy.alarm .big{color:#f87171}.card.busy.paused .big{color:#94a3b8}
+button.y{background:linear-gradient(135deg,#d97706,#b45309)}
+h3.ctr{background:linear-gradient(90deg,var(--cr),var(--pu),var(--bl));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:22px}
+nav button.on i{background:linear-gradient(135deg,#ef444433,#2563eb40);box-shadow:0 0 14px -4px #2563eb}
+input:focus,select:focus{outline:0;border-color:#2563eb;box-shadow:0 0 0 3px #2563eb33}
+.tiles div{background:linear-gradient(160deg,#ffffff10,#ffffff06)}.tiles div:nth-child(3){border-color:#2563eb55}
+.stats span{border:1px solid #1e293b}
+details{background:linear-gradient(160deg,#ffffff0d,#ffffff05)}
+.tiles.two{grid-template-columns:repeat(2,1fr)}
+.dc{background:linear-gradient(160deg,#ffffff0d,#ffffff05);border:1px solid #1e293b;border-radius:18px;margin:10px 0;overflow:hidden}.dc.open{border-color:#2563eb66}
+.dh{display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer}.dh b{flex:1;font-size:16px}.dh span{font-weight:800;font-size:17px}.dh em{font-style:normal;font-size:22px;color:#64748b;transition:transform .2s}.dc.open .dh em{transform:rotate(-90deg)}
+.db{padding:0 14px 12px}.dl{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #1e293b}.dl small{display:block;color:#94a3b8;font-size:12px}.dl.d b{color:#f87171}.dl.p b{color:#34d399}
+.nmz{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.nmz::-webkit-scrollbar{display:none}.chip.nm{flex:none;padding:8px 14px;background:#2563eb26;border-color:#2563eb66;color:#fff}.chip.nm small{color:#fca5a5}
+</style>
+</head>
+<body>
+<div class="brand"><img src="logo.jpg" alt=""><div><b>VoltPlay</b></div></div>
+<h1 id="ttl">الأجهزة</h1><p id="sub">اضغط ابدأ على الجهاز وسيب العدّاد يحسب</p>
+<main>
+  <section id="devices"><div class="seg views" id="views"></div><div class="grid" id="grid"></div></section>
+  <section id="debts" class="hide"></section>
+  <section id="report" class="hide"></section>
+  <section id="settings" class="hide"></section>
+</main>
+<div id="gate"></div>
+<div id="toast"></div><div id="upd"></div>
+<div id="devov" onclick="if(event.target==this)openDev(0)"></div>
+<div id="modal" onclick="if(event.target==this)closeModal()"></div>
+<nav>
+  <button data-tab="devices" data-t="الأجهزة" data-s="اضغط ابدأ على الجهاز وسيب العدّاد يحسب" class="on"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4"/><path d="M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2L1.6 16a2.5 2.5 0 0 0 4.2 2l2-2.3h8.4l2 2.3a2.5 2.5 0 0 0 4.2-2l-1.2-7.8A4 4 0 0 0 17.3 5z"/></svg></i>الأجهزة</button>
+  <button data-tab="debts" data-t="النوتة" data-s="ديون العملاء وسدادها"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M9 3v18M12 8h4M12 12h4"/></svg></i>النوتة</button>
+  <button data-tab="report" data-t="التقرير" data-s="الدخل والمصاريف والصافي، يومي وشهري"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></i>التقرير</button>
+  <button data-tab="settings" data-t="الإعدادات" data-s="الأسعار والأجهزة والمنيو والنسخة الاحتياطية"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></i>الإعدادات</button>
+</nav>
+<script src="stub.js"></script>
+<script src="i18n.js"></script>
+<script>
+const KEY = 'ps-shop-v1';
+const def = {
+  devices: [{id: 1, name: 'جهاز 1', type: 'PS5'}, {id: 2, name: 'جهاز 2', type: 'PS4'}],
+  rates: {PS4: {s: 20, d: 30}, PS5: {s: 40, d: 60}}, // جنيه في الساعة: فردي / زوجي
+  menu: [{n: 'شاي', p: 10}, {n: 'بيبسي', p: 20}, {n: 'إندومي', p: 25}],
+  sessions: {}, sales: [], exp: [], inc: []
+};
+let S = JSON.parse(localStorage.getItem(KEY) || 'null') || def;
+// تنبيه انتهاء الوقت (إشعار + صوت + اهتزاز) بيتظبط من الإعدادات وبيشتغل بمنبّه أندرويد حتى لو التطبيق مقفول
+const ao = k => window.Android && Android.getOpt(k) == '1';
+const alertOn = () => !!window.Android && localStorage.getItem('king-alert') == '1';
+const SCHED = {};
+function scheduleAll() {
+  if (!window.Android) return;
+  const want = {};
+  if (alertOn()) for (const d of S.devices) {
+    const s = S.sessions[d.id];
+    if (s && s.fixed && !s.pauseAt && remMs(s) > 0) want[d.id] = [tr(d.name), Date.now() + remMs(s)];
+  }
+  for (const id in want) { const [n, end] = want[id]; if (!SCHED[id] || Math.abs(SCHED[id] - end) > 2000) { Android.schedule(String(id), n, end); SCHED[id] = end; } }
+  for (const id in SCHED) if (!(id in want)) { Android.cancel(String(id)); delete SCHED[id]; }
+}
+const save = () => { localStorage.setItem(KEY, JSON.stringify(S)); Sync.push(); scheduleAll(); };
+const warnOn = () => localStorage.getItem('king-warn') != '0';
+const warnRow = () => `<div class="row"><label style="flex:1">تنبيه قبل النهاية بـ 5 دقايق</label><button class="mini ${warnOn() ? 'g' : ''}" onclick="localStorage.setItem('king-warn',${warnOn() ? 0 : 1});renderSettings()">${warnOn() ? 'مفعّل' : 'غير مفعّل'}</button></div>`;
+function setAlert(on) {
+  localStorage.setItem('king-alert', on ? '1' : '0');
+  if (on) Android.askNotif();
+  scheduleAll(); renderSettings();
+}
+const $ = id => document.getElementById(id);
+// بدل نافذة alert الأصلية (شكلها وحش في أندرويد): إشعار صغير بنفس ستايل التطبيق
+let toastT;
+window.alert = m => { const t = $('toast'); t.textContent = tr(String(m)); t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3000); };
+const ymd = ts => new Date(ts - new Date(ts).getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const today = () => ymd(Date.now());
+// بيانات قديمة كان يومها نص بالإنجليزي، نحوّله لتاريخ ثابت
+S.inc ||= []; S.debts ||= [];
+[...S.sales, ...S.exp, ...S.inc].forEach(x => { if (!/^\d{4}-\d\d-\d\d$/.test(x.day)) x.day = ymd(x.t); });
+
+// وقت اللعب بالمللي ثانية من غير وقت الإيقاف
+const played = s => (s.pauseAt || Date.now()) - s.start - s.paused;
+const fmtS = ms => `${fmt(ms)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
+const fmt = ms => { const m = Math.floor(ms / 60000); return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; };
+// بالدقايق الكاملة، والكسر يتقرّب لجنيه لفوق
+const timeCost = (ms, rate) => Math.ceil(Math.floor(ms / 60000) * rate / 60);
+const ordersCost = s => s.orders.reduce((a, o) => a + o.p, 0);
+const devRate = (d, s) => S.rates[d.type][s.mode];
+// لو الوضع اتبدّل أثناء الجلسة: كل فترة بسعرها (s.m0 الوضع الأول، s.sw التبديلات بوقت اللعب)
+function sessCost(d, s, ms) {
+  const w = s.sw || [];
+  if (!w.length) return timeCost(ms, devRate(d, s));
+  const pts = [{at: 0, mode: s.m0}, ...w], by = {s: 0, d: 0};
+  pts.forEach((p, i) => { const e = i + 1 < pts.length ? pts[i + 1].at : ms; by[p.mode] += Math.max(0, Math.min(e, ms) - p.at); });
+  const r = S.rates[d.type];
+  return Math.ceil((Math.floor(by.s / 60000) * r.s + Math.floor(by.d / 60000) * r.d) / 60);
+}
+function switchMode(id) {
+  const s = S.sessions[id], nm = s.mode == 's' ? 'd' : 's';
+  if (!s.sw) { s.m0 = s.mode; s.sw = []; }
+  s.sw.push({at: played(s), mode: nm}); s.mode = nm; save(); render();
+}
+const topMenu = () => S.menu.map((m, i) => i).sort((a, b) => ((S.cnt || {})[S.menu[b].n] || 0) - ((S.cnt || {})[S.menu[a].n] || 0)).slice(0, 3);
+
+console.assert(timeCost(3600000, 40) === 40 && timeCost(1800000, 30) === 15 && timeCost(60000, 20) === 1 && timeCost(62 * 60000, 60) === 62 && timeCost(31 * 60000, 60) === 31, 'حساب الوقت غلط');
+
+// اختيار المدة: أزرار جاهزة (نص ساعة، ساعة، ساعتين...) أو مدة مخصصة بالساعات أو الدقايق
+const DURS = [[0, 'مفتوح'], [30, 'نصف ساعة'], [60, 'ساعة'], [90, '1.5 ساعة'], [120, '2 ساعة'], [180, '3 ساعات'], [-1, 'مدة أخرى']];
+const SEL = {};
+const sel = id => SEL[id] ||= {m: 0, mode: 's', cv: '', cu: 60};
+const customMins = o => Math.round((+o.cv || 0) * o.cu);
+function durText(m) {
+  if (m < 60) return m + ' دقيقة';
+  const h = Math.floor(m / 60), r = m % 60, hs = h == 1 ? 'ساعة' : h == 2 ? 'ساعتين' : h + ' ساعات';
+  return r ? hs + ' و' + (r == 30 ? 'نصف' : r + ' دقيقة') : hs;
+}
+function pickDur(id, m) { sel(id).m = m; render(); }
+function start(id) {
+  const o = sel(id), mode = o.mode, fixed = o.m == -1 ? customMins(o) : o.m;
+  if (o.m == -1 && !(fixed > 0)) return alert('اكتب المدة');
+  SEL[id] = null;
+  S.sessions[id] = {start: Date.now(), paused: 0, pauseAt: 0, mode, fixed, orders: [], rung: false};
+  save(); render();
+}
+const remMs = s => s.fixed * 60000 - played(s);
+const remText = s => remMs(s) > 0 ? 'المتبقي ' + fmtS(remMs(s)) : 'انتهى الوقت ⏰ (زوّد وقت أو أنهِ)';
+function addTime(id) {
+  const chips = [[30, 'نصف ساعة'], [60, 'ساعة'], [120, 'ساعتين'], [180, '3 ساعات']];
+  $('modal').innerHTML = `<div class="sheet"><div class="grab"></div><div class="askic">${IC_CLOCK}</div><h3 class="ctr">زوّد وقت</h3>
+    <div class="chips" style="justify-content:center">${chips.map(([m, l]) => `<button class="chip" onclick="doAdd(${id},${m})">+ ${l}</button>`).join('')}</div>
+    <div class="row two" style="margin-top:12px"><input id="addv" type="number" min="0" step="any" inputmode="decimal" placeholder="مدة أخرى"><select id="addu"><option value="60">ساعة</option><option value="1">دقيقة</option></select></div>
+    <div class="row"><button class="g" onclick="doAdd(${id},Math.round(+addv.value*+addu.value))">إضافة</button><button onclick="closeModal()">رجوع</button></div></div>`;
+  $('modal').classList.add('show');
+}
+function doAdd(id, m) {
+  if (!(m > 0)) return alert('اكتب المدة');
+  const s = S.sessions[id]; s.fixed += m; s.rung = false; s.warned = false;
+  closeModal(); save(); render();
+}
+function quickAdd(id, m) { const s = S.sessions[id]; s.fixed += m; s.rung = false; s.warned = false; save(); render(); }
+function pause(id) {
+  const s = S.sessions[id];
+  if (s.pauseAt) { s.paused += Date.now() - s.pauseAt; s.pauseAt = 0; } else s.pauseAt = Date.now();
+  save(); render();
+}
+const ordersHtml = (id, s) => {
+  const g = {}; s.orders.forEach(o => { const x = g[o.n] ||= {n: 0, p: 0}; x.n++; x.p += o.p; });
+  const k = Object.keys(g);
+  return k.length ? `<div class="ords">${k.map(n => `<span class="ord">${n}${g[n].n > 1 ? ' ×' + g[n].n : ''} <small>${g[n].p}ج</small><button data-n="${encodeURIComponent(n)}" onclick="delOrder(${id},decodeURIComponent(this.dataset.n))">✕</button></span>`).join('')}</div>` : '';
+};
+function delOrder(id, n) {
+  const o = S.sessions[id].orders, i = o.map(x => x.n).lastIndexOf(n);
+  if (i >= 0) o.splice(i, 1); save(); render();
+}
+function addOrder(id) {
+  const i = $('o' + id).value; if (i === '') return;
+  S.sessions[id].orders.push({n: S.menu[i].n, p: S.menu[i].p}); (S.cnt ||= {})[S.menu[i].n] = (S.cnt[S.menu[i].n] || 0) + 1; save(); render();
+}
+function quickOrder(id, i) { S.sessions[id].orders.push({n: S.menu[i].n, p: S.menu[i].p}); (S.cnt ||= {})[S.menu[i].n] = (S.cnt[S.menu[i].n] || 0) + 1; save(); render(); }
+const IC_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>';
+const I = p => '<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>';
+const P_CLK = '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>', P_CUP = '<path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5V8z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"/>', P_PIN = '<path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4-1-6z"/>', P_STAR = '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/>', P_BOLT = '<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>', P_PAD = '<path d="M6 11h4M8 9v4"/><path d="M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2L1.6 16a2.5 2.5 0 0 0 4.2 2l2-2.3h8.4l2 2.3a2.5 2.5 0 0 0 4.2-2l-1.2-7.8A4 4 0 0 0 17.3 5z"/>';
+const IC_PAUSE = '<svg class="ps" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>';
+const IC_LOG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 8v4l3 2"/></svg>';
+const IC_UNDO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>';
+let END = null; // لقطة ثابتة وقت فتح النافذة عشان الحساب ما يتغيرش وانت بتراجع
+function end(id) {
+  const d = S.devices.find(x => x.id == id), s = S.sessions[id];
+  const ms = played(s), tc = sessCost(d, s, ms), oc = ordersCost(s);
+  END = {id, d, ms, tc, oc};
+  const cnt = {}; s.orders.forEach(o => cnt[o.n] = (cnt[o.n] || 0) + o.p);
+  const names = {}; s.orders.forEach(o => names[o.n] = (names[o.n] || 0) + 1);
+  $('modal').innerHTML = `<div class="sheet">
+    <div class="grab"></div>
+    <div class="mh"><div class="tile">${IC_CLOCK}</div><div><b>${d.name}</b><br><small>${d.type} · ${s.mode == 's' ? 'فردي' : 'زوجي'}</small></div></div>
+    <div class="line"><span>وقت اللعب</span><b>${fmt(ms)} ساعة</b></div>
+    <div class="line"><span>حساب الوقت</span><b>${tc} ج</b></div>
+    ${Object.keys(cnt).map(k => `<div class="line sm"><span>${k} × ${names[k]}</span><b>${cnt[k]} ج</b></div>`).join('')}
+    <div class="line"><span>الكافيه</span><b>${oc} ج</b></div>
+    <div class="row"><label style="flex:1">خصم (اختياري)</label><input id="dsc" type="number" inputmode="decimal" min="0" placeholder="0" style="width:90px" oninput="updDisc()"></div>
+    <div class="total"><small>الإجمالي</small><b id="tot">${tc + oc}</b><span>جنيه</span></div>
+    <div class="row"><button class="g" onclick="confirmEnd()">تأكيد الدفع</button><button onclick="closeModal()">رجوع</button></div>
+    <div class="row"><button onclick="noteModal()">على النوتة</button><button onclick="shareBill()">إرسال الإيصال</button></div></div>`;
+  $('modal').classList.add('show');
+}
+// نافذة تأكيد عامة بنفس شكل نافذة إنهاء الجلسة
+function ask(o, fn) {
+  $('modal').innerHTML = `<div class="sheet"><div class="grab"></div><div class="askic ${o.danger ? 'd' : ''}">${o.icon}</div>
+    <h3 class="ctr">${o.title}</h3><p class="ctr muted">${o.text}</p>
+    <div class="row"><button class="${o.danger ? 'r' : 'g'}" onclick="askGo()">${o.ok}</button><button onclick="closeModal()">رجوع</button></div></div>`;
+  window._ask = fn; $('modal').classList.add('show');
+}
+function askGo() { const f = window._ask; closeModal(); if (f) f(); }
+function closeModal() { $('modal').classList.remove('show'); END = null; }
+// الخصم ما يعدّيش إجمالي الحساب ولا يبقى سالب
+const discVal = () => { const v = Math.round(+($('dsc') || {}).value || 0); return Math.min(Math.max(0, v), END.tc + END.oc); };
+function updDisc() { $('tot').textContent = END.tc + END.oc - discVal(); }
+function shareBill() {
+  const {d, ms, tc, oc} = END, s = S.sessions[END.id], dc = discVal();
+  const t = ['VoltPlay', `${d.name} (${d.type} · ${s.mode == 's' ? 'فردي' : 'زوجي'})`, `وقت اللعب: ${fmt(ms)} ساعة`, `حساب الوقت: ${tc} ج`, oc ? `الكافيه: ${oc} ج` : '', dc ? `خصم: ${dc} ج` : '', `الإجمالي: ${tc + oc - dc} ج`].filter(Boolean).join('\n');
+  const u = 'https://wa.me/?text=' + encodeURIComponent(tr(t));
+  if (window.Android) Android.openUrl(u); else window.open(u);
+}
+function noteModal() {
+  END.dsc = discVal(); const due = END.tc + END.oc - END.dsc;
+  $('modal').innerHTML = `<div class="sheet"><div class="grab"></div><h3 class="ctr">تسجيل على النوتة</h3><p class="ctr muted">المستحق ${due} ج</p>
+    <div class="nmz" id="sgn"></div><div class="row"><input id="nn" placeholder="اسم العميل" style="flex:1" oninput="sg('nn','sgn')" onfocus="this.scrollIntoView({block:'center'})"></div>
+    <div class="row"><label style="flex:1">المدفوع الآن (اختياري)</label><input id="np" type="number" inputmode="decimal" min="0" placeholder="0" style="width:90px"></div>
+    <div class="row"><button class="g" onclick="confirmEnd(true)">تأكيد</button><button onclick="end(${END.id})">رجوع</button></div></div>`;
+  sg('nn', 'sgn');
+}
+function confirmEnd(note) {
+  const {id, d, ms, tc, oc} = END, dc = note ? END.dsc : discVal(), due = tc + oc - dc;
+  let paid = due, who = '';
+  if (note) {
+    who = $('nn').value.trim(); if (!who) return alert('اكتب اسم العميل');
+    paid = Math.min(Math.max(0, Math.round(+$('np').value || 0)), due);
+    if (due - paid > 0) debtAdd(who, due - paid, d.name + ' · ' + fmt(ms) + ' ساعة');
+  }
+  S.sales.push({t: Date.now(), day: today(), dev: d.name, ms, tc, oc, disc: dc, total: paid, owed: due - paid, who});
+  delete S.sessions[id]; save(); closeModal(); render(); renderReport();
+}
+
+// تنبيه الكمبيوتر: نغمة (جاهزة أو ملف من الجهاز) + إشعار ويندوز، افتراضيًا مفعّل
+const deskOn = () => !window.Android && localStorage.getItem('king-alert') != '0';
+const TONES = {'جرس': [[988, 180], [1319, 420]], 'نغمتين': [[660, 250], [880, 250], [660, 250], [880, 250]], 'منبّه': [[880, 140], [0, 90], [880, 140], [0, 90], [880, 140], [0, 90]], 'ديجيتال': [[1200, 90], [0, 60], [1200, 90], [0, 60], [1500, 160]]};
+const tone = () => localStorage.getItem('king-tone') || 'جرس';
+function playAlert() {
+  try {
+    if (tone() == 'file' && localStorage.getItem('king-snd')) { const a = new Audio(localStorage.getItem('king-snd')); a.play(); setTimeout(() => a.pause(), 9000); return; }
+    const c = new AudioContext(); let t = c.currentTime;
+    for (let r = 0; r < 3; r++) for (const [f, ms] of TONES[tone()] || TONES['جرس']) {
+      if (f) { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; o.connect(g); g.connect(c.destination); g.gain.setValueAtTime(.35, t); g.gain.exponentialRampToValueAtTime(.001, t + ms / 1000); o.start(t); o.stop(t + ms / 1000); }
+      t += ms / 1000;
+    }
+  } catch (e) {}
+}
+function deskAlert(d, s) {
+  playAlert();
+  const title = tr('انتهى وقت') + ' ' + tr(d.name), body = d.type + ' · ' + s.fixed + ' ' + tr('دقيقة');
+  if (window.Desk && Desk.notify) Desk.notify(title, body);
+  else try { new Notification(title, {body}); } catch (e) {}
+}
+const setDesk = on => { localStorage.setItem('king-alert', on ? '1' : '0'); renderSettings(); };
+const setTone = v => { localStorage.setItem('king-tone', v); renderSettings(); if (v != 'file') playAlert(); };
+function setSndFile(f) {
+  if (!f) return;
+  if (f.size > 3e6) return alert('الملف كبير، اختار ملف أصغر من 3 ميجا');
+  const r = new FileReader(); r.onload = () => { localStorage.setItem('king-snd', r.result); playAlert(); }; r.readAsDataURL(f);
+}
+const deskAlertHtml = () => `<div class="row"><label style="flex:1">تنبيه عند انتهاء الوقت</label><button class="mini ${deskOn() ? 'g' : ''}" onclick="setDesk(${!deskOn()})">${deskOn() ? 'مفعّل' : 'غير مفعّل'}</button></div>` + (deskOn() ?
+  `<div class="row"><label>النغمة</label><select style="flex:1" onchange="setTone(this.value)">${Object.keys(TONES).map(k => `<option ${tone() == k ? 'selected' : ''}>${k}</option>`).join('')}<option value="file" ${tone() == 'file' ? 'selected' : ''}>ملف من جهازك</option></select><button class="mini" onclick="playAlert()">تجربة</button></div>` +
+  (tone() == 'file' ? `<div class="row"><input type="file" accept="audio/*" onchange="setSndFile(this.files[0])"></div>` : '') : '');
+function beep() {
+  try { const a = new AudioContext(), o = a.createOscillator(); o.connect(a.destination); o.frequency.value = 880; o.start(); o.stop(a.currentTime + 0.6); } catch (e) {}
+}
+
+const card = d => {
+    const s = S.sessions[d.id];
+    if (!s) return `<div class="card"><div class="top"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4"/><path d="M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2L1.6 16a2.5 2.5 0 0 0 4.2 2l2-2.3h8.4l2 2.3a2.5 2.5 0 0 0 4.2-2l-1.2-7.8A4 4 0 0 0 17.3 5z"/></svg></div><div><b>${d.name}</b><br><small>${d.type}</small></div></div>
+      <div class="free">متاح</div>
+      <div class="row"><select id="m${d.id}" onchange="sel(${d.id}).mode=this.value"><option value="s" ${sel(d.id).mode == 's' ? 'selected' : ''}>فردي ${S.rates[d.type].s}ج / ساعة</option><option value="d" ${sel(d.id).mode == 'd' ? 'selected' : ''}>زوجي ${S.rates[d.type].d}ج / ساعة</option></select></div>
+      <div class="chips">${DURS.map(([m, l]) => `<button class="chip ${sel(d.id).m == m ? 'on' : ''}" onclick="pickDur(${d.id},${m})">${l}</button>`).join('')}</div>
+      ${sel(d.id).m == -1 ? `<div class="row two"><input id="f${d.id}" type="number" min="0" step="any" inputmode="decimal" placeholder="المدة" value="${sel(d.id).cv}" oninput="sel(${d.id}).cv=this.value">
+        <select onchange="sel(${d.id}).cu=+this.value"><option value="60" ${sel(d.id).cu == 60 ? 'selected' : ''}>ساعة</option><option value="1" ${sel(d.id).cu == 1 ? 'selected' : ''}>دقيقة</option></select></div>` : ''}
+      <div class="row"><button class="g" onclick="start(${d.id})">ابدأ</button></div></div>`;
+    const ms = played(s), alarm = s.fixed && ms >= s.fixed * 60000;
+    const tc = sessCost(d, s, ms), oc = ordersCost(s);
+    const rem = s.fixed ? remMs(s) : 0, warn = s.fixed && !alarm && rem > 0 && rem <= 3e5 && s.fixed > 5;
+    return `<div class="card busy ${alarm ? 'alarm' : warn ? 'warn' : ''} ${s.pauseAt ? 'paused' : ''}"><div class="top"><div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div><div><b>${d.name}</b><br><small>${d.type} · ${s.mode == 's' ? 'فردي' : 'زوجي'}${s.fixed ? ' · ' + s.fixed + ' دقيقة' : ' · مفتوح'}</small></div></div>
+      <div class="big" data-t="${d.id}">${fmtS(ms)}</div>
+      ${s.pauseAt ? `<div class="pbadge">${IC_PAUSE} متوقف مؤقتاً</div>` : ''}
+      ${s.fixed ? `<div class="rem" data-r="${d.id}">${remText(s)}</div>` : ''}
+      ${s.fixed ? `<div class="qa">${[15, 30, 60].map(m => `<button onclick="quickAdd(${d.id},${m})"><span dir="ltr">+${m}</span> د</button>`).join('')}</div>` : ''}
+      <div class="cost" data-c="${d.id}">الوقت ${tc}ج + طلبات ${oc}ج = <b>${tc + oc} ج</b></div>
+      ${ordersHtml(d.id, s)}
+      ${S.menu.length ? `<div class="qa">${topMenu().map(i => `<button onclick="quickOrder(${d.id},${i})">+ ${S.menu[i].n}</button>`).join('')}</div>` : ''}
+      <div class="row"><select id="o${d.id}"><option value="">+ طلب كافيه</option>${S.menu.map((m, i) => `<option value="${i}">${m.n} ${m.p}ج</option>`).join('')}</select>
+      <button onclick="addOrder(${d.id})">أضف</button></div>
+      <div class="row">${s.fixed ? `<button onclick="addTime(${d.id})">＋ زوّد وقت</button>` : ''}<button onclick="switchMode(${d.id})">تحويل إلى ${s.mode == 's' ? 'زوجي' : 'فردي'}</button></div>
+      <div class="row"><button class="y" onclick="pause(${d.id})">${s.pauseAt ? 'كمّل' : 'إيقاف مؤقت'}</button>
+      <button class="r" onclick="end(${d.id})">إنهاء وحساب</button></div></div>`;
+};
+// طرق عرض الأجهزة: كروت (الكل مفتوح)، مربعات (الضغط على الجهاز يفتح كارته)، قائمة (الضغط يفرد الكارت تحت السطر)
+let OPEN = 0;
+const VIEW = () => localStorage.getItem('view') || 'cards';
+const GAME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4"/><path d="M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.9 3.2L1.6 16a2.5 2.5 0 0 0 4.2 2l2-2.3h8.4l2 2.3a2.5 2.5 0 0 0 4.2-2l-1.2-7.8A4 4 0 0 0 17.3 5z"/></svg>';
+function openDev(id) { OPEN = OPEN == id ? 0 : id; render(); }
+function setView(v) { localStorage.setItem('view', v); OPEN = 0; renderViews(); render(); }
+function renderViews() {
+  $('views').innerHTML = [['tiles', 'مربعات'], ['list', 'قائمة'], ['cards', 'كروت']].map(([k, l]) => `<button class="${VIEW() == k ? 'on' : ''}" onclick="setView('${k}')">${l}</button>`).join('');
+}
+function mini(d, row) {
+  const s = S.sessions[d.id], al = s && s.fixed && played(s) >= s.fixed * 60000;
+  const rm = s && s.fixed ? remMs(s) : 0, wn = s && s.fixed && !al && rm > 0 && rm <= 3e5 && s.fixed > 5;
+  const tm = s ? `<span class="tm">${s.fixed ? (al ? 'انتهى' : '<small>باقي</small> ' + fmtS(rm)) : fmtS(played(s))}${s.pauseAt ? IC_PAUSE : ''}</span>${s.orders.length ? `<span class="ob">${I(P_CUP)} ${s.orders.length}</span>` : ''}` : '<span class="tm free2">متاح</span>';
+  const cls = `${s ? 'busy' : ''} ${al ? 'alarm' : wn ? 'warn' : ''} ${s && s.pauseAt ? 'paused' : ''}`;
+  return row ? `<div class="lrow ${cls}" onclick="openDev(${d.id})">${GAME}<b>${d.name}</b><small>${d.type}</small><i style="flex:1"></i>${tm}</div>`
+    : `<button class="dt ${cls}" onclick="openDev(${d.id})">${GAME}<b>${d.name}</b><small>${d.type}</small>${tm}</button>`;
+}
+function render() {
+  const v = VIEW(), g = $('grid'), o = $('devov');
+  g.className = v == 'tiles' ? 'tgrid' : v == 'list' ? '' : 'grid';
+  g.innerHTML = v == 'cards' ? S.devices.map(card).join('') : v == 'tiles' ? S.devices.map(d => mini(d)).join('')
+    : S.devices.map(d => mini(d, 1) + (OPEN == d.id ? card(d) : '')).join('');
+  const od = v == 'tiles' && OPEN && S.devices.find(d => d.id == OPEN);
+  o.classList.toggle('show', !!od);
+  o.innerHTML = od ? `<div class="ovc"><button class="x" onclick="openDev(0)">✕</button>${card(od)}</div>` : '';
+}
+
+const R = {mode: 'd', key: today()};
+const CATS = ['بضاعة', 'كهرباء', 'إيجار', 'رواتب', 'صيانة', 'أخرى'];
+const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
+const hrs = ms => (ms / 3600000).toFixed(1);
+const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+function setMode(m) { R.mode = m; R.key = m == 'd' ? today() : today().slice(0, 7); renderReport(); }
+// اختيار التاريخ بقوائم (يوم/شهر/سنة): خانة التاريخ الأصلية بتغلط على الكمبيوتر وإنت بتكتب السنة
+function dateSel(m) {
+  const [y, mo, d] = (m ? R.key + '-01' : R.key).split('-').map(Number), Y = new Date().getFullYear();
+  const opt = (a, b, sel, f = x => x) => { let o = ''; for (let i = a; i <= b; i++) o += `<option value="${i}" ${i == sel ? 'selected' : ''}>${f(i)}</option>`; return o; };
+  return (m ? '' : `<select id="rd" onchange="setParts()">${opt(1, 31, d)}</select>`) + `<select id="rm" onchange="setParts()">${opt(1, 12, mo, i => MONTHS[i - 1])}</select><select id="ry" onchange="setParts()">${opt(Math.min(Y - 5, y), Math.max(Y + 1, y), y)}</select>`;
+}
+function setParts() {
+  const y = +$('ry').value, mo = +$('rm').value, p = n => String(n).padStart(2, '0');
+  R.key = R.mode == 'm' ? `${y}-${p(mo)}` : `${y}-${p(mo)}-${p(Math.min(+$('rd').value, new Date(y, mo, 0).getDate()))}`;
+  renderReport();
+}
+function setKey(v) { if (v) { R.key = v; renderReport(); } }
+function shiftKey(n) {
+  if (R.mode == 'm') { const [y, m] = R.key.split('-').map(Number); R.key = ymd(new Date(y, m - 1 + n, 15).getTime()).slice(0, 7); }
+  else { const d = new Date(R.key + 'T12:00:00'); d.setDate(d.getDate() + n); R.key = ymd(d.getTime()); }
+  renderReport();
+}
+const LOGK = {sale: ['sales', 'حساب'], exp: ['exp', 'مصروف'], inc: ['inc', 'دخل إضافي']};
+function logDel(k, it) { (S.log ||= []).unshift({k, it, at: Date.now()}); S.log.length = Math.min(S.log.length, 200); save(); renderReport(); }
+function undoDel(at) {
+  const i = (S.log || []).findIndex(x => x.at == at); if (i < 0) return;
+  const [e] = S.log.splice(i, 1), a = S[LOGK[e.k][0]]; a.push(e.it); a.sort((x, y) => x.t - y.t); save(); renderReport();
+}
+function logLine(e) {
+  const x = e.it, amt = e.k == 'sale' ? x.total : x.a, txt = e.k == 'sale' ? `${x.dev}<small> · ${x.tc}+${x.oc}</small>` : e.k == 'exp' ? `${x.c || ''} ${x.n || ''}` : (x.n || 'دخل إضافي');
+  const tm = new Date(e.at).toLocaleTimeString(LANG == 'en' ? 'en-GB' : 'ar-EG', {hour: '2-digit', minute: '2-digit'});
+  return `<div class="lg ${e.k}"><span class="lt">${LOGK[e.k][1]}</span><div class="lm"><b>${txt}</b><small>اتحذف ${tm}</small></div><b class="la">${amt}ج</b><button onclick="undoDel(${e.at})" aria-label="استرجاع">${IC_UNDO}</button></div>`;
+}
+const togR = d => { const o = R.open ||= ['sh', 'ds']; const i = o.indexOf(d.dataset.k); if (d.open && i < 0) o.push(d.dataset.k); if (!d.open && i >= 0) o.splice(i, 1); };
+function delSale(t) { ask({icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg>', danger: true, title: 'حذف الحساب؟', text: 'الحساب ده هيتشال من التقرير والدخل هيتعدّل.', ok: 'حذف'}, () => { logDel('sale', S.sales.splice(S.sales.findIndex(x => x.t == t), 1)[0]); }); }
+function delExp(t) { ask({icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg>', danger: true, title: 'حذف المصروف؟', text: 'المصروف ده هيتشال من التقرير.', ok: 'حذف'}, () => { logDel('exp', S.exp.splice(S.exp.findIndex(x => x.t == t), 1)[0]); }); }
+
+function renderReport() {
+  const m = R.mode == 'm', incs = S.inc.filter(x => x.day.startsWith(R.key)), extra = sum(incs, x => x.a), sales = S.sales.filter(x => x.day.startsWith(R.key)), exp = S.exp.filter(x => x.day.startsWith(R.key) && (m || !x.m));
+  const inc = sum(sales, x => x.total) + extra, out = sum(exp, x => x.a), net = inc - out, fixed = sum(exp.filter(x => x.m), x => x.a);
+  const title = m ? MONTHS[+R.key.slice(5, 7) - 1] + ' ' + R.key.slice(0, 4) : R.key;
+  const pk = (() => { const [y, mo] = R.key.slice(0, 7).split('-').map(Number); return ymd(new Date(y, mo - 2, 15).getTime()).slice(0, 7); })();
+  const pInc = m ? sum(S.sales.filter(x => x.day.startsWith(pk)), x => x.total) + sum(S.inc.filter(x => x.day.startsWith(pk)), x => x.a) : 0;
+  const cmp = m && pInc ? `<div class="cmp">الشهر السابق ${pInc}ج · <b class="${inc >= pInc ? 'pos' : 'neg'}">${inc >= pInc ? '▲' : '▼'} ${Math.abs(Math.round((inc - pInc) / pInc * 100))}%</b></div>` : '';
+  const shift = !m ? `<div class="shift"><h4>ملخص الوردية</h4><div class="line"><span>الأجهزة</span><b>${sum(sales, x => x.tc)} ج</b></div><div class="line"><span>الكافيه</span><b>${sum(sales, x => x.oc)} ج</b></div>${sum(sales, x => x.owed || 0) ? `<div class="line"><span>على النوتة</span><b>-${sum(sales, x => x.owed || 0)} ج</b></div>` : ''}${sum(sales, x => x.disc || 0) ? `<div class="line"><span>خصومات</span><b>-${sum(sales, x => x.disc || 0)} ج</b></div>` : ''}${extra ? `<div class="line"><span>دخل إضافي</span><b>${extra} ج</b></div>` : ''}<div class="line"><span>المصاريف</span><b>-${out} ج</b></div><div class="line tot"><span>المتوقع في الدرج</span><b>${net} ج</b></div></div>` : '';
+  const byDev = {}; sales.forEach(x => { const o = byDev[x.dev] ||= {n: 0, ms: 0, t: 0}; o.n++; o.ms += x.ms; o.t += x.total; });
+  const byCat = {}; exp.forEach(x => byCat[x.c || 'أخرى'] = (byCat[x.c || 'أخرى'] || 0) + x.a);
+  let days = '';
+  if (m) {
+    const ks = [...new Set([...sales, ...exp, ...incs].map(x => x.day))].sort().reverse();
+    const rows = ks.map(k => { const a = sales.filter(x => x.day == k), i = sum(a, x => x.total) + sum(incs.filter(x => x.day == k), x => x.a), o = sum(exp.filter(x => x.day == k && !x.m), x => x.a); return {k, n: a.length, i, o}; });
+    const top = Math.max(...rows.map(r => r.i), 1);
+    days = `<h4>يوم بيوم</h4><table><tr><th>اليوم</th><th>جلسات</th><th>دخل</th><th>مصاريف</th><th>صافي</th></tr>${rows.map(r =>
+      `<tr class="${r.i == top ? 'best' : ''}"><td>${r.i == top ? I(P_STAR) + ' ' : ''}${r.k.slice(8)}</td><td>${r.n}</td><td>${r.i}</td><td>${r.o}</td><td class="${r.i - r.o < 0 ? 'neg' : 'pos'}">${r.i - r.o}</td></tr>`).join('')}</table>`;
+  } else {
+    days = `<h4>الحسابات (${sales.length})</h4><table>${sales.slice().reverse().map(x => `<tr><td>${new Date(x.t).toLocaleTimeString(LANG == 'en' ? 'en-GB' : 'ar-EG', {hour: '2-digit', minute: '2-digit'})}</td><td>${x.dev}<br><small>${fmt(x.ms)}</small></td><td>${x.tc}+${x.oc}${x.disc ? '<br><small class="neg">-' + x.disc + '</small>' : ''}${x.owed ? '<br><small class="neg">نوتة ' + x.owed + '</small>' : ''}</td><td><b>${x.total}</b></td><td><button class="x" onclick="delSale(${x.t})">✕</button></td></tr>`).join('') || '<tr><td>لا يوجد</td></tr>'}</table>`;
+  }
+  const dl = (S.log || []).filter(e => e.it.day == R.key);
+  $('report').innerHTML = `
+    <div class="seg"><button class="${m ? '' : 'on'}" onclick="setMode('d')">يومي</button><button class="${m ? 'on' : ''}" onclick="setMode('m')">شهري</button></div>
+    <div class="row dn"><button onclick="shiftKey(1)">›</button>${dateSel(m)}<button onclick="shiftKey(-1)">‹</button></div>
+    <h3 class="ctr">${title}</h3>
+    <div class="tiles"><div><small>الدخل</small><b>${inc}</b></div><div><small>المصاريف</small><b>${out}</b></div><div class="${net < 0 ? 'neg' : 'pos'}"><small>الصافي</small><b>${net}</b></div></div>
+    <div class="stats"><span>${I(P_CLK)} ${hrs(sum(sales, x => x.ms))} ساعة</span><span>${I(P_PAD)} ${sales.length} جلسة</span><span>وقت ${sum(sales, x => x.tc)}ج</span><span>كافيه ${sum(sales, x => x.oc)}ج</span>${extra ? `<span>دخل إضافي ${extra}ج</span>` : ''}${m ? `<span>${I(P_PIN)} مصاريف شهرية ${fixed}ج</span><span>مصاريف يومية ${out - fixed}ج</span>` : ''}</div>
+    ${cmp}${shift}
+    ${Object.keys(byDev).length ? `<h4>الأجهزة</h4><table>${Object.entries(byDev).map(([k, x]) => `<tr><td>${k}</td><td>${x.n} جلسة</td><td>${hrs(x.ms)} س</td><td><b>${x.t}ج</b></td></tr>`).join('')}</table>` : ''}
+    ${days}
+    <h4>دخل إضافي</h4>
+    <table>${incs.slice().reverse().map(x => `<tr><td>${x.day.slice(5)}</td><td>${x.n || ''}</td><td><b>${x.a}</b></td><td><button class="x" onclick="delInc(${x.t})">✕</button></td></tr>`).join('') || '<tr><td>لا يوجد</td></tr>'}</table>
+    <details><summary>＋ دخل إضافي</summary><div class="body"><div class="row"><input id="inN" placeholder="تعليق (مثال: بيع بيبسي زيادة)" style="flex:1"></div>
+    <div class="row"><input id="inA" type="number" inputmode="decimal" placeholder="المبلغ" style="flex:1"><button class="g" onclick="addInc()">سجّل</button></div></div></details>
+    <h4>المصاريف</h4>
+    ${Object.keys(byCat).length ? `<div class="stats">${Object.entries(byCat).map(([k, v]) => `<span>${k} ${v}ج</span>`).join('')}</div>` : ''}
+    <table>${exp.slice().reverse().map(x => `<tr><td>${x.m ? I(P_PIN) : x.day.slice(5)}</td><td>${x.c || ''} ${x.n || ''}</td><td><b>${x.a}</b></td><td><button class="x" onclick="delExp(${x.t})">✕</button></td></tr>`).join('') || '<tr><td>لا يوجد</td></tr>'}</table>
+    <details><summary>＋ ${m ? 'مصروف شهري (إيجار، رواتب...)' : 'تسجيل مصروف'}</summary><div class="body"><div class="row"><select id="ec">${CATS.map(c => `<option>${c}</option>`).join('')}</select><input id="en" placeholder="تفاصيل (اختياري)"></div>
+    <div class="row"><input id="ea" type="number" inputmode="decimal" placeholder="المبلغ" style="flex:1"><button class="g" onclick="addExp()">سجّل</button></div></div></details>
+    ${m ? '' : `<details data-k="lg" ${R.lg ? 'open' : ''} ontoggle="R.lg = this.open"><summary><i class="ic ic-a">${IC_LOG}</i><span>السجل</span>${dl.length ? `<small class="st">${dl.length}</small>` : ''}<em>‹</em></summary><div class="body">${dl.length ? dl.map(logLine).join('') : '<div class="muted ctr" style="padding:10px">مفيش محذوفات في اليوم ده</div>'}</div></details>`}`;
+}
+// النوتة: ديون العملاء. السداد بيدخل في الدخل يوم ما يتدفع (الدرج يفضل صح)
+const bal = c => c.log.reduce((a, e) => a + (e.k == 'p' ? -e.a : e.a), 0);
+function debtAdd(name, a, note) {
+  name = name.trim(); const L = S.debts ||= [];
+  let c = L.find(x => x.n.trim().toLowerCase() == name.toLowerCase());
+  if (!c) L.push(c = {n: name, log: []});
+  c.log.push({t: Date.now(), k: 'd', a, note: note || ''});
+}
+let DOPEN = -1;
+const tfmt = t => new Date(t).toLocaleString(LANG == 'en' ? 'en-GB' : 'ar-EG', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'});
+function renderDebts() {
+  const L = (S.debts ||= []).map((c, i) => ({c, i, b: bal(c)})).sort((x, y) => y.b - x.b), tot = sum(L, x => x.b), n = L.filter(x => x.b > 0).length;
+  $('debts').innerHTML = `<div class="tiles two"><div><small>إجمالي النوتة</small><b class="${tot > 0 ? 'neg' : 'pos'}">${tot}</b></div><div><small>عملاء عليهم</small><b>${n}</b></div></div>
+    <details><summary><span>＋ دين جديد</span><em>‹</em></summary><div class="body"><div class="nmz" id="sg2"></div><div class="row"><input id="dnn" placeholder="اسم العميل" style="flex:1" oninput="sg('dnn','sg2')" onfocus="this.scrollIntoView({block:'center'})"></div>
+    <div class="row"><input id="dna" type="number" inputmode="decimal" placeholder="المبلغ" style="flex:1"><input id="dnt" placeholder="ملاحظة" style="flex:1"><button class="g" onclick="debtNew()">سجّل</button></div></div></details>
+    ${L.length ? L.map(({c, i, b}) => `<div class="dc ${DOPEN == i ? 'open' : ''}"><div class="dh" onclick="DOPEN=DOPEN==${i}?-1:${i};renderDebts()"><b>${c.n}</b><span class="${b > 0 ? 'neg' : 'pos'}">${b > 0 ? b + ' ج' : 'خالص'}</span><em>‹</em></div>
+      ${DOPEN == i ? `<div class="db">${c.log.slice().reverse().map(e => `<div class="dl ${e.k}"><span>${e.k == 'p' ? 'سداد' : 'دين'}${e.note ? ' · ' + e.note : ''}<small>${tfmt(e.t)}</small></span><b>${e.k == 'p' ? '-' : '+'}${e.a}</b></div>`).join('')}
+        ${b > 0 ? `<div class="row"><input id="pa" type="number" inputmode="decimal" placeholder="مبلغ السداد" style="flex:1"><button class="g" onclick="debtPay(${i})">سداد</button><button onclick="debtPay(${i},1)">سداد كامل</button></div>` : ''}
+        <div class="row"><input id="ma" type="number" inputmode="decimal" placeholder="دين إضافي" style="flex:1"><button onclick="debtMore(${i})">＋ دين</button>${b == 0 ? `<button class="x" onclick="delDebtor(${i})">حذف العميل</button>` : ''}</div></div>` : ''}</div>`).join('') : '<p class="ctr muted" style="margin-top:30px">مفيش ديون مسجّلة</p>'}`;
+  sg('dnn', 'sg2');
+}
+// اختيار عميل موجود بأزرار بدل قايمة الكيبورد (الأزرار بتتفلتر وانت بتكتب، والضغط عليها بيقفل الكيبورد)
+function sg(inp, box) {
+  const q = $(inp).value.trim().toLowerCase(), b = $(box);
+  const L = (S.debts || []).map(c => ({n: c.n, b: bal(c)})).sort((x, y) => y.b - x.b).filter(c => !q || (c.n.toLowerCase().includes(q) && c.n.toLowerCase() != q)).slice(0, 12);
+  b.innerHTML = L.map(c => `<button type="button" class="chip nm" data-n="${encodeURIComponent(c.n)}" onclick="pickNm('${inp}','${box}',this)">${c.n}${c.b > 0 ? ' <small dir="rtl">' + c.b + ' ج</small>' : ''}</button>`).join('');
+}
+function pickNm(inp, box, b) { const i = $(inp); i.value = decodeURIComponent(b.dataset.n); i.blur(); sg(inp, box); }
+function debtNew() {
+  const n = $('dnn').value.trim(), a = Math.round(+$('dna').value);
+  if (!n) return alert('اكتب اسم العميل'); if (!(a > 0)) return alert('اكتب المبلغ');
+  debtAdd(n, a, $('dnt').value.trim()); save(); DOPEN = S.debts.findIndex(c => c.n.trim().toLowerCase() == n.toLowerCase()); renderDebts();
+}
+function debtMore(i) { const a = Math.round(+$('ma').value); if (!(a > 0)) return alert('اكتب المبلغ'); S.debts[i].log.push({t: Date.now(), k: 'd', a, note: 'إضافة'}); save(); renderDebts(); }
+function debtPay(i, full) {
+  const c = S.debts[i], b = bal(c), a = full ? b : Math.round(+$('pa').value);
+  if (!(a > 0 && a <= b)) return alert('اكتب مبلغ صحيح (لحد ' + b + ')');
+  c.log.push({t: Date.now(), k: 'p', a}); S.inc.push({t: Date.now(), day: today(), a, n: 'سداد نوتة: ' + c.n});
+  save(); renderDebts(); alert('تم السداد ' + a + ' ج');
+}
+function delDebtor(i) { ask({icon: IC_TRASH, danger: true, title: 'حذف العميل؟', text: S.debts[i].n, ok: 'حذف'}, () => { S.debts.splice(i, 1); DOPEN = -1; save(); renderDebts(); }); }
+// دخل إضافي (مثلًا لو مش موجود في المحل): بيتسجل على اليوم المعروض، وبيدخل في الدخل اليومي والشهري
+function addInc() {
+  const a = +$('inA').value;
+  if (!(a > 0)) return alert('اكتب المبلغ');
+  const day = R.mode == 'd' ? R.key : (R.key == today().slice(0, 7) ? today() : R.key + '-01');
+  S.inc.push({t: Date.now(), day, a, n: $('inN').value.trim()}); save(); renderReport();
+}
+function delInc(t) {
+  ask({icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg>', danger: true, title: 'حذف الدخل الإضافي؟', text: 'الدخل الإضافي ده هيتشال من التقرير والدخل هيتعدّل.', ok: 'حذف'}, () => { logDel('inc', S.inc.splice(S.inc.findIndex(x => x.t == t), 1)[0]); });
+}
+function addExp() {
+  const a = +$('ea').value;
+  if (!(a > 0)) return alert('اكتب المبلغ');
+  const m = R.mode == 'm'; // الشهري بيتسجل أول الشهر وما بيدخلش في حساب أي يوم
+  S.exp.push({t: Date.now(), day: m ? R.key + '-01' : today(), m, c: $('ec').value, n: $('en').value.trim(), a}); save(); renderReport();
+}
+
+const SI = {"p": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5M17 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.7 2.8 2.4 3 5.2"/></svg>', "g": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>', "o": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.5-5.4A8.5 8.5 0 1 1 21 12z"/></svg>', "n": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>', "a": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9.5 4.5 4.5 0 0 1 17.5 18H7z"/></svg>', "r": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M14.6 9.4c-.6-.9-1.5-1.3-2.6-1.3-1.4 0-2.5.8-2.5 1.9 0 2.7 5.2 1.4 5.2 4.1 0 1.1-1.1 1.9-2.7 1.9-1.1 0-2.1-.5-2.7-1.4M12 6v2m0 8v2\"/></svg>", "d": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 11h4M8 9v4\"/><path d=\"M15 12h.01M18 10h.01\"/><path d=\"M17.3 5H6.7a4 4 0 0 0-3.9 3.2L1.6 16a2.5 2.5 0 0 0 4.2 2l2-2.3h8.4l2 2.3a2.5 2.5 0 0 0 4.2-2l-1.2-7.8A4 4 0 0 0 17.3 5z\"/></svg>", "m": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 8h12l-1.2 11a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8z\"/><path d=\"M8 8l1-4h6l1 4M12 4V2\"/></svg>", "b": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3v12m0 0l-4-4m4 4l4-4\"/><path d=\"M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2\"/></svg>"};
+function renderSettings() {
+  const open = [...document.querySelectorAll('#settings details[open]')].map(d => d.dataset.k);
+  const sec = (k, ic, title, body, st = '') => `<details data-k="${k}" ${open.includes(k) ? 'open' : ''}><summary><i class="ic ic-${k}">${SI[k]}</i><span>${title}</span>${st ? `<small class="st">${st}</small>` : ''}<em>‹</em></summary><div class="body">${body}</div></details>`;
+  $('settings').innerHTML =
+    sec('g', '', 'اللغة / Language', `<div class="row"><button class="${LANG == 'ar' ? 'g' : ''}" onclick="setLang('ar')">العربية</button><button class="${LANG == 'en' ? 'g' : ''}" onclick="setLang('en')">English</button></div>`, LANG == 'ar' ? 'العربية' : 'English') +
+    (Lic.admin ? sec('p', '', 'المستخدمين', Lic.html()) : '') +
+    (Sync.on ? sec('a', '☁', 'الحساب والمزامنة', Sync.html()) : '') +
+    sec('n', '🔔', 'التنبيهات', warnRow() + (!window.Android ? deskAlertHtml() : `<div class="row"><label style="flex:1">تنبيه عند انتهاء الوقت</label>
+      <button class="mini ${alertOn() ? 'g' : ''}" onclick="setAlert(${!alertOn()})">${alertOn() ? 'مفعّل' : 'غير مفعّل'}</button></div>
+      ${alertOn() ? `<div class="row"><label style="flex:1">الصوت</label><button class="mini ${ao('snd') ? 'g' : ''}" onclick="Android.setOpt('snd',${!ao('snd')});renderSettings()">${ao('snd') ? 'مفعّل' : 'غير مفعّل'}</button></div>
+      ${ao('snd') ? `<div class="row"><label>النغمة</label><small style="flex:1">${Android.soundName() || 'الافتراضية'}</small><button class="mini" onclick="Android.pickSound()">اختيار</button></div>` : ''}
+      <div class="row"><label style="flex:1">الاهتزاز</label><button class="mini ${ao('vib') ? 'g' : ''}" onclick="Android.setOpt('vib',${!ao('vib')});renderSettings()">${ao('vib') ? 'مفعّل' : 'غير مفعّل'}</button></div>
+      <div class="row"><button class="mini" onclick="Android.schedule('test',tr('تجربة'),Date.now()+3000)">تجربة</button></div>` : ''}
+      ${alertOn() && !Android.notifOk() ? '<div class="neg">الإشعارات مقفولة من إعدادات التليفون</div>' : ''}`), (window.Android ? alertOn() : deskOn()) ? 'مفعّل' : 'متوقف') +
+    sec('r', '💰', 'الأسعار (جنيه/ساعة)', ['PS4', 'PS5'].map(t => `<div class="row"><b style="width:44px">${t}</b>فردي <input type="number" value="${S.rates[t].s}" onchange="S.rates.${t}.s=Math.max(0,+this.value||0);save()" style="width:70px">زوجي <input type="number" value="${S.rates[t].d}" onchange="S.rates.${t}.d=Math.max(0,+this.value||0);save()" style="width:70px"></div>`).join('')) +
+    sec('d', '🎮', 'الأجهزة', S.devices.map((d, i) => `<div class="row"><input value="${d.name}" onchange="S.devices[${i}].name=this.value.trim()||S.devices[${i}].name;save();render()" style="flex:1;min-width:0"><select onchange="S.devices[${i}].type=this.value;save();render()">${['PS5', 'PS4'].map(t => `<option ${d.type == t ? 'selected' : ''}>${t}</option>`).join('')}</select><button class="x" onclick="delDev(${i})">✕</button></div>`).join('') +
+      `<div class="row"><input id="dn" placeholder="اسم الجهاز" style="flex:1"><select id="dt"><option>PS5</option><option>PS4</option></select><button class="g" onclick="addDev()">أضف</button></div>`, S.devices.length) +
+    sec('m', '🥤', 'المنيو', S.menu.map((m, i) => `<div class="row"><input value="${m.n}" onchange="S.menu[${i}].n=this.value.trim()||S.menu[${i}].n;save()" style="flex:1;min-width:0"><input type="number" inputmode="decimal" value="${m.p}" onchange="S.menu[${i}].p=+this.value>0?+this.value:S.menu[${i}].p;save()" style="width:70px"><button class="x" onclick="delMenu(${i})">✕</button></div>`).join('') +
+      `<div class="row"><input id="mn" placeholder="الصنف" style="flex:1"><input id="mp" type="number" placeholder="السعر" style="width:80px"><button class="g" onclick="addMenu()">أضف</button></div>`) +
+    sec('o', '', 'تواصل', `<div class="owner"><img class="ph" src="owner.jpg" alt=""><b>علي عطية</b>
+      <a class="btn" href="https://wa.me/201274050921" onclick="if(window.Android){Android.openUrl(this.href);return false}">تواصل واتساب<small>+201274050921</small></a><small class="ver">VoltPlay · إصدار ${APP_V}</small></div>`) +
+    sec('b', '💾', 'نسخة احتياطية', `<div class="row"><button class="g" onclick="backup()">تنزيل نسخة</button></div><div class="row">استرجاع: <input type="file" accept=".json" onchange="restore(this.files[0])"></div>`, 'آخر نسخة: ' + (localStorage.getItem('king-bk') || 'لا يوجد'));
+  // عمودين مستقلين على الشاشة الكبيرة: فتح قسم في عمود ما بيحرّكش التاني (على التليفون العمودين display:contents)
+  const els = [...$('settings').children], half = Math.ceil(els.length / 2);
+  [els.slice(0, half), els.slice(half)].forEach(a => { const c = document.createElement('div'); c.className = 'col'; a.forEach(e => c.append(e)); $('settings').append(c); });
+  Lic.list();
+}
+function addDev() {
+  const n = $('dn').value.trim(); if (!n) return;
+  S.devices.push({id: Date.now(), name: n, type: $('dt').value}); save(); renderSettings(); render();
+}
+function delDev(i) {
+  if (S.sessions[S.devices[i].id]) return alert('الجهاز شغال، اقفله الأول');
+  ask({icon: IC_TRASH, danger: true, title: 'حذف الجهاز؟', text: 'الجهاز ده هيتشال من القايمة (الحسابات القديمة تفضل في التقرير).', ok: 'حذف'}, () => { S.devices.splice(i, 1); save(); renderSettings(); render(); });
+}
+const IC_TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg>';
+function delMenu(i) { ask({icon: IC_TRASH, danger: true, title: 'حذف الصنف؟', text: S.menu[i].n, ok: 'حذف'}, () => { S.menu.splice(i, 1); save(); renderSettings(); }); }
+function addMenu() {
+  const n = $('mn').value.trim(), p = +$('mp').value;
+  if (!n || !(p > 0)) return; S.menu.push({n, p}); save(); renderSettings();
+}
+function backup() {
+  localStorage.setItem('king-bk', today()); setTimeout(renderSettings, 300);
+  const name = `ps-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  if (window.Android) return alert(Android.save(name, JSON.stringify(S)) == 'ok' ? 'اتحفظت في مجلد Download: ' + name : 'فشل الحفظ');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], {type: 'application/json'}));
+  a.download = `ps-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+}
+function restore(f) {
+  if (!f) return;
+  ask({icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>', danger: true, title: 'استرجاع نسخة احتياطية؟', text: 'البيانات الحالية على التليفون هتتمسح وتتبدل بالنسخة دي.', ok: 'استرجاع'}, () => doRestore(f));
+}
+function doRestore(f) {
+  f.text().then(t => {
+    const d = JSON.parse(t);
+    if (!d.devices || !d.rates || !d.sales) throw 0;
+    S = d; S.inc ||= []; S.debts ||= []; save(); render(); renderSettings(); renderReport(); alert('تم الاسترجاع');
+  }).catch(() => alert('الملف ده مش نسخة صحيحة'));
+}
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x == b));
+  $('ttl').innerText = b.dataset.t; $('sub').innerText = b.dataset.s;
+  document.querySelectorAll('main section').forEach(s => s.classList.toggle('hide', s.id != b.dataset.tab));
+  if (b.dataset.tab == 'settings') renderSettings();
+  if (b.dataset.tab == 'report') renderReport();
+  if (b.dataset.tab == 'debts') renderDebts();
+});
+
+// تحديث كل ثانية بس لو مفيش حد بيكتب في خانة
+setInterval(() => {
+  for (const d of S.devices) {
+    const s = S.sessions[d.id];
+    if (s && warnOn() && s.fixed > 5 && !s.warned && !s.pauseAt && remMs(s) > 0 && remMs(s) <= 3e5) {
+      s.warned = true; save(); alert('⚠ باقي 5 دقايق على ' + d.name); beep();
+      if (deskOn() && window.Desk && Desk.notify) Desk.notify(tr('باقي 5 دقايق على') + ' ' + tr(d.name), d.type);
+    }
+    if (s && s.fixed && !s.rung && played(s) >= s.fixed * 60000) { s.rung = true; save(); if (window.Android ? !alertOn() : deskOn()) deskAlert(d, s); }
+  }
+  // بنحدّث العدّاد في مكانه عشان اختيار طلب أو كتابة دقايق ما يوقّفش الوقت
+  if (['INPUT', 'SELECT'].includes(document.activeElement.tagName) || (OPEN && VIEW() == 'tiles')) {
+    for (const d of S.devices) {
+      const s = S.sessions[d.id], tm = document.querySelector(`[data-t="${d.id}"]`), c = document.querySelector(`[data-c="${d.id}"]`);
+      if (!s || !tm) continue;
+      const tc = sessCost(d, s, played(s)), oc = ordersCost(s);
+      tm.textContent = fmtS(played(s));
+      c.innerHTML = `الوقت ${tc}ج + طلبات ${oc}ج = <b>${tc + oc} ج</b>`;
+      const rm = document.querySelector(`[data-r="${d.id}"]`); if (rm) rm.textContent = remText(s);
+    }
+  } else render();
+}, 1000);
+renderViews(); render();
+// زر الرجوع: يقفل النافذة المفتوحة، أو الجهاز المفتوح، أو يرجّعك لتبويب الأجهزة، وبعدها ضغطتين للخروج
+let lastBack = 0;
+window.kingBack = () => {
+  if ($('modal').classList.contains('show')) { closeModal(); return true; }
+  if (OPEN) { openDev(0); return true; }
+  const nav = document.querySelectorAll('nav button');
+  if (nav.length && !nav[0].classList.contains('on') && !document.querySelector('nav button.on[data-tab="devices"]')) { const dv = document.querySelector('nav button[data-tab="devices"]') || nav[0]; dv.click(); return true; }
+  if (Date.now() - lastBack < 2000) return false;
+  lastBack = Date.now(); alert('اضغط رجوع مرة تانية للخروج'); return true;
+};
+
+// إشعار تحديث اختياري: بنقارن رقم النسخة بملف version.json على الموقع، والعميل يقدر يتجاهله
+const APP_V = 2, SITE = 'https://mozaki20324-blip.github.io/voltplay/';
+function updClose(v) { localStorage.setItem('king-upd', v); $('upd').classList.remove('show'); }
+function updGo() { if (window.Android) Android.openUrl(SITE); else window.open(SITE); $('upd').classList.remove('show'); }
+fetch(SITE + 'version.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).then(j => {
+  if (j.v > APP_V && localStorage.getItem('king-upd') != j.v) {
+    $('upd').innerHTML = `<div class="ui">${I(P_BOLT)}</div><div class="ut"><b>في تحديث جديد للتطبيق</b><small>${j.note || 'حدّث للحصول على آخر التحسينات والمميزات. التحديث اختياري.'}</small></div><button class="g" onclick="updGo()">تحديث</button><button class="x" onclick="updClose(${j.v})">لاحقًا</button>`;
+    $('upd').classList.add('show');
+  }
+}).catch(() => {});
+Sync.init(); Lic.init();
+scheduleAll();
+</script>
+<div id="dmbar"><span>DEMO</span><button onclick="dmFF()" aria-label="+10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l7 7-7 7M13 5l7 7-7 7"/></svg>+10 د</button></div>
+<style>#dmbar{position:fixed;bottom:84px;inset-inline-start:10px;z-index:60;display:flex;gap:6px;align-items:center;opacity:.92}#dmbar span{font-size:10px;letter-spacing:2px;color:#94a3b8;background:#0b1220cc;border:1px solid #1e293b;border-radius:20px;padding:4px 9px}#dmbar button{display:flex;align-items:center;gap:4px;padding:5px 11px;font-size:12px;border-radius:20px;background:linear-gradient(135deg,#d97706,#b45309)}#dmbar svg{width:13px;height:13px}</style>
+<script>
+// تسريع الوقت في التجربة: كل الجلسات الشغّالة تتقدّم 10 دقايق (عشان تشوف التنبيه والكارت الأصفر والأحمر)
+function dmFF() { for (const id in S.sessions) { const s = S.sessions[id]; if (!s.pauseAt) s.start -= 6e5; } save(); render(); alert('+10 دقايق'); }
+</script>
+</body>
+</html>

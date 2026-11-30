@@ -731,7 +731,7 @@ window.kingBack = () => {
 };
 
 // إشعار تحديث اختياري: بنقارن رقم النسخة بملف version.json على الموقع، والعميل يقدر يتجاهله
-const APP_V = 2, SITE = 'https://mozaki20324-blip.github.io/voltplay/';
+const APP_V = 2, SITE = 'https://voltplay-app.github.io/voltplay/';
 function updClose(v) { localStorage.setItem('king-upd', v); $('upd').classList.remove('show'); }
 function updGo() { if (window.Android) Android.openUrl(SITE); else window.open(SITE); $('upd').classList.remove('show'); }
 fetch(SITE + 'version.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.json()).then(j => {

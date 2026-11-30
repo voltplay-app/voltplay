@@ -1,6 +1,6 @@
 // VoltPlay website: GSAP + ScrollTrigger + Lenis (كلها محلية في assets/vendor).
-const CFG = {wa: '201274050921', apk: 'https://github.com/mozaki20324-blip/voltplay/releases/latest/download/VoltPlay.apk', exe: 'https://github.com/mozaki20324-blip/voltplay/releases/latest/download/VoltPlay-Setup.exe',
-  sha: {apk: '06b99ca991fe1f0651215dc4dc7f5c79db51891fae45a9d2dea2bb029bccc528', exe: '197ecd81f007cf2dfb9cac220722a73e6db422d210e794faa73718bfbfea2e25'}}; // روابط Releases وبصمة SHA-256 للملفات
+const CFG = {wa: '201274050921', apk: 'https://github.com/voltplay-app/voltplay/releases/latest/download/VoltPlay.apk', exe: 'https://github.com/voltplay-app/voltplay/releases/latest/download/VoltPlay-Setup.exe',
+  sha: {apk: 'fb477e444bb3224c692c275e585e7df3d93e6d862ab7967682c2b4e78137bbec', exe: '5e9140da5b1641f1a195864692059b376c9e19da28c0ae8ac0a1b0eb03797f4e'}}; // روابط Releases وبصمة SHA-256 للملفات
 if (top !== self) top.location = self.location; // حماية من التضمين في صفحات تانية (clickjacking)
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -62,7 +62,6 @@ const T = {
 };
 const AR = {};
 $$('[data-t]').forEach(e => AR[e.dataset.t] ||= e.textContent);
-const MQ = {ar: ['عدّاد لكل جهاز', 'كافيه', 'تقارير', 'مصاريف', 'أوفلاين', 'تليفون وكمبيوتر', 'تنبيهات', 'عربي وإنجليزي', 'مزامنة'], en: ['Timer per console', 'Cafe', 'Reports', 'Expenses', 'Offline', 'Phone & PC', 'Alerts', 'Arabic & English', 'Sync']};
 const ROT = {ar: ['بذكاء', 'بسهولة', 'بدقة', 'من أي مكان'], en: ['smartly', 'easily', 'accurately', 'from anywhere']};
 const ALT = {owner: {ar: 'صورة علي عطية صاحب التطبيق', en: 'Photo of Ali Atia, the app owner'}};
 const wa = m => `https://wa.me/${CFG.wa}?text=${encodeURIComponent(m)}`;
@@ -72,7 +71,6 @@ function applyLang() {
   document.documentElement.lang = LANG; document.documentElement.dir = LANG == 'ar' ? 'rtl' : 'ltr';
   $$('[data-t]').forEach(e => { const v = LANG == 'ar' ? AR[e.dataset.t] : T[e.dataset.t]; if (v != null && e.textContent != v) e.textContent = v; });
   $('#lang').textContent = LANG == 'ar' ? 'EN' : 'AR';
-  $('#marq').innerHTML = [0, 1].map(() => '<span>' + MQ[LANG].join('</span><span>') + '</span>').join('');
   $('#waNav').href = $('#waBig').href = wa(WAM[LANG]);
   $$('[data-dl]').forEach(a => { a.href = CFG[a.dataset.dl]; a.rel = 'noopener noreferrer'; });
   $$('[data-wa]').forEach(a => { a.href = wa(WAM[LANG] + (a.dataset.wa == 'apk' ? ' (Android)' : ' (Windows)')); a.target = '_blank'; a.rel = 'noopener noreferrer'; });
@@ -82,7 +80,7 @@ function applyLang() {
   $$('img[data-alt]').forEach(i => i.alt = ALT[i.dataset.alt][LANG]);
   $$('.dots i').forEach((d, k) => d.setAttribute('aria-label', (LANG == 'ar' ? 'الخطوة ' : 'Step ') + (k + 1)));
   document.title = LANG == 'ar' ? 'VoltPlay | برنامج إدارة محلات البلايستيشن' : 'VoltPlay | PlayStation shop manager';
-  renderDemo(); rot(true);
+  rot(true);
 }
 $('#lang').onclick = () => { LANG = LANG == 'ar' ? 'en' : 'ar'; localStorage.setItem('vp-lang', LANG); applyLang(); ScrollTrigger.refresh(); };
 
@@ -212,71 +210,5 @@ function pickTab(b) {
   $('#guide-a').classList.toggle('hide', b.dataset.tab != 'a'); $('#guide-w').classList.toggle('hide', b.dataset.tab != 'w');
 }
 tabBtns.forEach((b, i) => { b.onclick = () => pickTab(b); b.onkeydown = e => { if (/^Arrow(Left|Right)$/.test(e.key)) { const n = tabBtns[(i + 1) % tabBtns.length]; pickTab(n); n.focus(); } }; });
-
-/* ---------------- live demo (نسخة مصغّرة من التطبيق) ---------------- */
-const DD = {
-  ar: {dev: ['جهاز 1', 'جهاز 2', 'جهاز 3'], single: 'فردي', open: 'مفتوح', half: 'نصف ساعة', h1: 'ساعة', h15: '1.5 ساعة', free: 'متاح', start: 'ابدأ', time: 'الوقت', orders: 'طلبات', rem: 'باقي', end: 'إنهاء وحساب', up: 'انتهى الوقت', total: 'الإجمالي', again: 'جلسة جديدة', cur: 'ج', menu: [['شاي', 10], ['بيبسي', 20], ['إندومي', 25]]},
-  en: {dev: ['Console 1', 'Console 2', 'Console 3'], single: 'Single', open: 'Open', half: '30 min', h1: '1 hour', h15: '1.5 hours', free: 'Available', start: 'Start', time: 'Time', orders: 'orders', rem: 'left', end: 'End & bill', up: "Time's up", total: 'Total', again: 'New session', cur: 'EGP', menu: [['Tea', 10], ['Pepsi', 20], ['Indomie', 25]]}
-};
-const DEV = [{t: 'PS5', r: 40}, {t: 'PS4', r: 20}, {t: 'PS5', r: 40}];
-const DS = DEV.map(() => ({m: 0, s: null, bill: null}));
-const cost = (ms, r) => Math.ceil(Math.floor(ms / 60000) / 60 * r);
-const speed = () => $('#fast').checked ? 60 : 1;
-function renderDemo() {
-  const L = DD[LANG], g = $('#demo-grid');
-  g.innerHTML = DEV.map((d, i) => {
-    const st = DS[i], s = st.s;
-    const head = `<div class="top"><div class="tl">🎮</div><div><b>${L.dev[i]}</b><small>${d.t} · ${L.single}${s && s.fixed ? ' · ' + s.fixed + ' min' : ''}</small></div></div>`;
-    if (st.bill != null) return `<div class="dc" data-i="${i}">${head}<div class="bill"><small>${L.total}</small><b data-bill>0</b></div><div class="row"><button class="b g" data-a="again">${L.again}</button></div></div>`;
-    if (!s) return `<div class="dc" data-i="${i}">${head}<div class="free">${L.free}</div><div class="chips">${[[0, L.open], [30, L.half], [60, L.h1], [90, L.h15]].map(([m, l]) => `<button class="chip ${st.m == m ? 'on' : ''}" aria-pressed="${st.m == m}" data-a="dur" data-m="${m}">${l}</button>`).join('')}</div><div class="row"><button class="b g" data-a="start">${L.start}</button></div></div>`;
-    const oc = s.orders.reduce((a, o) => a + o[1], 0), grp = {};
-    s.orders.forEach(o => { const x = grp[o[0]] ||= {n: 0, p: 0}; x.n++; x.p += o[1]; });
-    return `<div class="dc busy" data-i="${i}">${head}<div class="big" data-big>0:00:00</div>${s.fixed ? `<div class="rem" data-rem></div>` : ''}<div class="cost" data-cost></div>
-      ${Object.keys(grp).length ? `<div class="ords">${Object.keys(grp).map(n => `<span class="ord">${n}${grp[n].n > 1 ? ' ×' + grp[n].n : ''} <small>${grp[n].p}${L.cur}</small><button data-a="del" data-n="${n}">✕</button></span>`).join('')}</div>` : ''}
-      <div class="menu">${L.menu.map(([n, p], k) => `<button data-a="add" data-k="${k}">+ ${n}</button>`).join('')}</div><div class="row"><button class="b r" data-a="end">${L.end}</button></div></div>`;
-  }).join('');
-  tick(true);
-}
-function tick(force) {
-  const L = DD[LANG];
-  $$('.dc').forEach(el => {
-    const i = +el.dataset.i, st = DS[i], s = st.s; if (!s) return;
-    const ms = s.el, big = $('[data-big]', el); if (!big) return;
-    big.textContent = hms(Math.floor(ms / 1000));
-    const tc = cost(ms, DEV[i].r), oc = s.orders.reduce((a, o) => a + o[1], 0);
-    $('[data-cost]', el).innerHTML = `${L.time} ${tc}${L.cur} + ${L.orders} ${oc}${L.cur} = <b>${tc + oc} ${L.cur}</b>`;
-    const rm = $('[data-rem]', el);
-    if (s.fixed) { const left = s.fixed * 60000 - ms; if (rm) rm.textContent = left > 0 ? `${L.rem} ${Math.ceil(left / 60000)} min` : L.up; el.classList.toggle('alarm', left <= 0); if (left <= 0 && !s.rung) { s.rung = true; alertUp(i); } }
-  });
-}
-// تنبيه انتهاء الوقت في الديمو: إشعار مرئي + صفارة خفيفة اختيارية (Web Audio) بتتكتم من مفتاح «صوت التنبيه»
-let actx, toastT;
-function alertUp(i) {
-  const L = DD[LANG], tt = $('#toast'); tt.textContent = L.dev[i] + ' · ' + L.up; tt.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => tt.classList.remove('show'), 3200);
-  if (!$('#snd').checked) return;
-  try {
-    actx ||= new AudioContext(); if (actx.state == 'suspended') actx.resume();
-    [0, .22, .44].forEach(d => { const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + d; o.frequency.value = 880; o.connect(g); g.connect(actx.destination); g.gain.setValueAtTime(.12, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + .18); o.start(t0); o.stop(t0 + .2); });
-  } catch (e) {}
-}
-$('#reset').onclick = () => { DS.forEach(st => { st.m = 0; st.s = null; st.bill = null; }); $('#toast').classList.remove('show'); renderDemo(); };
-let lastT = performance.now();
-setInterval(() => {
-  const now = performance.now(), dt = now - lastT; lastT = now;
-  DS.forEach(st => { if (st.s) st.s.el += dt * speed(); });
-  tick();
-}, 200);
-$('#demo-grid').addEventListener('click', e => {
-  const b = e.target.closest('[data-a]'); if (!b) return;
-  const i = +b.closest('.dc').dataset.i, st = DS[i], a = b.dataset.a;
-  if (a == 'dur') st.m = +b.dataset.m;
-  else if (a == 'start') st.s = {el: 0, fixed: st.m, orders: []};
-  else if (a == 'add') st.s.orders.push(DD[LANG].menu[+b.dataset.k].slice());
-  else if (a == 'del') { const o = st.s.orders, k = o.map(x => x[0]).lastIndexOf(b.dataset.n); if (k >= 0) o.splice(k, 1); }
-  else if (a == 'end') { st.bill = cost(st.s.el, DEV[i].r) + st.s.orders.reduce((x, o) => x + o[1], 0); st.s = null; }
-  else if (a == 'again') { st.bill = null; st.m = 0; }
-  renderDemo();
-  if (a == 'end') { const el = $(`.dc[data-i="${i}"] [data-bill]`), o = {v: 0}; gsap.to(o, {v: st.bill, duration: 1, ease: 'power2.out', onUpdate: () => el.textContent = Math.round(o.v) + ' ' + DD[LANG].cur}); }
-});
 
 applyLang();

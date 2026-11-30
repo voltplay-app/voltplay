@@ -747,6 +747,9 @@ scheduleAll();
 <style>#dmbar{position:fixed;bottom:84px;inset-inline-start:10px;z-index:60;display:flex;gap:6px;align-items:center;opacity:.92}#dmbar span{font-size:10px;letter-spacing:2px;color:#94a3b8;background:#0b1220cc;border:1px solid #1e293b;border-radius:20px;padding:4px 9px}#dmbar button{display:flex;align-items:center;gap:4px;padding:5px 11px;font-size:12px;border-radius:20px;background:linear-gradient(135deg,#d97706,#b45309)}#dmbar svg{width:13px;height:13px}</style>
 <script>
 // تسريع الوقت في التجربة: كل الجلسات الشغّالة تتقدّم 10 دقايق (عشان تشوف التنبيه والكارت الأصفر والأحمر)
+// التجربة صامتة: من غير نغمة ولا إشعار ويندوز (الصوت بتاع التطبيق الحقيقي بس)، والتنبيه بيظهر كرسالة صغيرة
+beep = function () {}; playAlert = function () {};
+deskAlert = function (d) { alert('انتهى وقت ' + d.name); };
 function dmFF() { for (const id in S.sessions) { const s = S.sessions[id]; if (!s.pauseAt) s.start -= 6e5; } save(); render(); alert('+10 دقايق'); }
 </script>
 </body>

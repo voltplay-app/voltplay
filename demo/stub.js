@@ -20,7 +20,7 @@
   sales.sort(function (a, b) { return a.t - b.t; });
   var S = {devices: devs, rates: rates, menu: [{n: 'شاي', p: 10}, {n: 'بيبسي', p: 20}, {n: 'إندومي', p: 25}, {n: 'قهوة', p: 30}],
     sessions: {
-      1: {start: now - 56 * M, paused: 0, pauseAt: 0, mode: 's', fixed: 60, orders: [{n: 'شاي', p: 10}, {n: 'بيبسي', p: 20}], rung: false},
+      1: {start: now - 40 * M, paused: 0, pauseAt: 0, mode: 's', fixed: 60, orders: [{n: 'شاي', p: 10}, {n: 'بيبسي', p: 20}], rung: false},
       3: {start: now - 25 * M, paused: 0, pauseAt: 0, mode: 'd', fixed: 0, orders: [], rung: false}},
     sales: sales, exp: [{t: now - 5e6, day: ymd(now), m: false, c: 'بضاعة', n: 'علب بيبسي', a: 150}, {t: now - 5e8, day: ymd(now).slice(0, 8) + '01', m: true, c: 'كهرباء', n: '', a: 300}],
     inc: [{t: now - 4e6, day: ymd(now), a: 50, n: 'بيع إكسسوار'}],

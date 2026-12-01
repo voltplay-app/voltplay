@@ -1,6 +1,6 @@
 // VoltPlay website: GSAP + ScrollTrigger + Lenis (كلها محلية في assets/vendor).
 const CFG = {wa: '201274050921', apk: 'https://github.com/voltplay-app/voltplay/releases/latest/download/VoltPlay.apk', exe: 'https://github.com/voltplay-app/voltplay/releases/latest/download/VoltPlay-Setup.exe',
-  sha: {apk: '9653e0dfd403f0f46f00d1f623c08a654614537f10927f9b2f8106a0e86198b0', exe: '127736cca4d0ae27aeae52afa6860f692780b5d38c5fdc920309a3e67361ad1e'}}; // روابط Releases وبصمة SHA-256 للملفات
+  sha: {apk: '876597e7bf32fe648f81ca8bb395ee2090272b54babd1dbed31b8113ed657c50', exe: '12446acf6569349ed83c7e396b756a85f2c2decac25435363dcf55a5ad65747e'}}; // روابط Releases وبصمة SHA-256 للملفات
 if (top !== self) top.location = self.location; // حماية من التضمين في صفحات تانية (clickjacking)
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;

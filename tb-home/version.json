@@ -1,0 +1,9 @@
+{
+  "versionCode": 112,
+  "versionName": "12.2",
+  "url": "https://tradebot-zk.web.app/apk.bin",
+  "notes_ar": "إصلاح كرت الصفقات في الفوري (يفتح تفاصيل الوقعات)، تحديث SDK الأندرويد",
+  "notes_it": "Fix spot trade card (opens dip trade details), Android SDK update",
+  "size_mb": 1,
+  "min": 109
+}
